@@ -3,19 +3,24 @@
 <h3>TaskManager</h3>
 
 
-<MudTable @key="CurrentProject.Id" Items="@_tasks">
+<!--<MudTable @key="CurrentProject.Id" Items="@_tasks">
 	<HeaderContent>
 		<MudTh>Titolo</MudTh>
-		<MudTh>Descrizione</MudTh>
-		<MudTh>Data/ora di partenza</MudTh>
+		<MudTh>Descrizione</MudTh>		
 		<MudTh>Tempo Trascorso</MudTh>
 		<MudTh>Azioni</MudTh>
+		<MudTh>Cancella</MudTh>
 	</HeaderContent>
 	<RowTemplate>
-		<MudTd><MudTextField @bind-Value="context.Title" OnBlur="() =>saveTask(context)" /></MudTd>
-		<MudTd><MudTextField @bind-Value="context.Description" OnBlur="() => saveTask(context)"/></MudTd>
-		<MudTd><MudDatePicker  @bind-Date="context.StartDate" DateFormat="dd/MM/yyyy" /></MudTd>
-		<MudTd><MudText>@context.ElapsedTime.ToString(@"hh\:mm")</MudText></MudTd>
+		<MudTd>
+			<MudTextField @bind-Value="context.Title" OnBlur="() => saveTask(context)" />
+		</MudTd>
+		<MudTd>
+			<MudTextField @bind-Value="context.Description" OnBlur="() => saveTask(context)" />
+		</MudTd>
+		<MudTd>
+			<MudText>@context.ElapsedTime</MudText>
+		</MudTd>
 		<MudTd>
 			@if (!context.IsTimerRunning)
 			{
@@ -26,10 +31,20 @@
 				<MudButton Color="Color.Error" OnClick="@(() => StopTimer(context))">Stop</MudButton>
 			}
 		</MudTd>
+		<MudTd>
+			<MudButton Color="Color.Error" OnClick="@(() => StartTimer(context))">X</MudButton>
+		</MudTd>
 	</RowTemplate>
-</MudTable>
+</MudTable>-->
+@foreach (var task in _tasks)
+		{					
+			
+			<TaskItemView CurrentProject="@CurrentProject" CurrentTask="@task" ></TaskItemView>
+			
+		}
 @code {
 
+	DateTime _startDate = DateTime.Now;
 
 	[Parameter]
 	public Project CurrentProject { get; set; }
@@ -44,43 +59,17 @@
 	protected override async Task OnInitializedAsync()
 	{
 		_tasks = await _taskService.GetTasks(CurrentProject);
-		timer = new Timer(UpdateStartedTasks,null,TimeSpan.FromSeconds(10),TimeSpan.FromSeconds(10));
 		await base.OnInitializedAsync();
 	}
 
-	private void UpdateStartedTasks(object? context)
-	{
-		var lst = _tasks.Where(p => p.IsTimerRunning).ToList();
-		if (lst.Count == 0)
-			return;
-		foreach (var taskItem in lst)
-		{
-			taskItem.ElapsedTime = (DateTime.Now - taskItem.StartDate).Value.Add(taskItem.ElapsedTime);
-			saveTask(taskItem);
-			InvokeAsync(()=> {StateHasChanged();});
-		}
-	}
+
+
 
 	private async Task saveTask(object task)
 	{
 		await _taskService.SaveTaskAsync(task as TaskItem);
 	}
 
-
-	void StartTimer(TaskItem task)
-	{
-		task.StartDate = DateTime.Now;
-
-		task.IsTimerRunning = true;
-	}
-
-	void StopTimer(TaskItem task)
-	{
-		task.IsTimerRunning = false;
-		task.ElapsedTime = (DateTime.Now - task.StartDate).Value.Add(task.ElapsedTime);
-
-
-	}
 
 	void AddTask()
 	{
@@ -89,8 +78,6 @@
 		{
 			Title = "Nuovo Task",
 			Project = CurrentProject,
-			StartDate = DateTime.Today,
-			StartTime = DateTime.Now.TimeOfDay
 		};
 
 		_taskService.AddTask(t);
@@ -105,7 +92,7 @@
 
 	~TaskManager()
 	{
-		if(timer != null)
-		timer.Dispose();
+		if (timer != null)
+			timer.Dispose();
 	}
 }

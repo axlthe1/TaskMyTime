@@ -1,0 +1,88 @@
+@using MudBlazor
+@using TaskMyTime.Interfaces
+@using TaskMyTime.Models
+
+<MudGrid AlignItems="Center" Justify="@Justify.SpaceBetween" Class="w-100">
+			<MudItem>
+				<MudTextField @bind-Value="CurrentTask.Title" OnBlur="() => saveTask()" />
+			</MudItem>
+			<MudItem>
+				<MudTextField @bind-Value="CurrentTask.Description" OnBlur="() => saveTask()" />
+			</MudItem>
+			<MudItem>
+				<MudText>@TimerElapsedTime</MudText>
+			</MudItem>
+			<MudItem>
+				@if (!CurrentTask.IsTimerRunning)
+			{
+				<MudButton Color="Color.Success" OnClick="@(() => StartTimer())">Avvia</MudButton>
+			}
+			else
+			{
+				<MudButton Color="Color.Error" OnClick="@(() => StopTimer())">Stop</MudButton>
+			}
+			</MudItem>
+            <MudItem>
+                <MudButton Color="Color.Error" OnClick="@(() => StartTimer())">X</MudButton>
+            </MudItem>
+		</MudGrid>
+
+        @code {
+
+	DateTime _startDate = DateTime.Now;
+    public TimeSpan TimerElapsedTime { get; set; }
+	[Parameter]
+	public Project CurrentProject { get; set; }
+
+    	[Parameter]
+	public TaskItem CurrentTask { get; set; }
+
+    public TimeSpan span => CurrentTask.ElapsedTime;
+
+	[Inject]
+	private ITaskService _taskService { get; set; }
+
+
+	private List<TaskItem> _taskToUpdate;
+	private Timer timer;
+
+	protected override async Task OnInitializedAsync()
+	{
+		
+		await base.OnInitializedAsync();
+       
+	}
+
+    protected override void  OnParametersSet()   {
+        TimerElapsedTime = CurrentTask.ElapsedTime;
+    }
+
+
+
+
+	private async Task saveTask()
+	{
+		await _taskService.SaveTaskAsync(CurrentTask);
+	}
+
+
+	void StartTimer()
+	{
+		_taskService.StartTimer(CurrentTask,TimerElapsedTime, async (TimeSpan span) =>
+		{
+			await InvokeAsync(() => { 
+                TimerElapsedTime = span;                
+                StateHasChanged();});
+		});
+
+	}
+
+	void StopTimer()
+	{
+		_taskService.StopTimer(CurrentTask,TimerElapsedTime);
+		StateHasChanged();
+	}
+	
+
+    
+}

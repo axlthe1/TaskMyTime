@@ -1,4 +1,7 @@
-﻿namespace TaskMyTime.Models;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using System.Diagnostics;
+
+namespace TaskMyTime.Models;
 
 public class TaskItem
 {
@@ -6,11 +9,10 @@ public class TaskItem
 	public string Title { get; set; } = "New Task";
 	public string Description { get; set; } = "";
 	public Project Project { get; set; }
-	public DateTime? StartDate { get; set; }
-	public TimeSpan? StartTime { get; set; }
-	public bool IsTimerRunning { get; set; }
-	public TimeSpan ElapsedTime { get; set; }
-
+	[NotMapped]
+	public bool IsTimerRunning { get; set; }	
+	public TimeSpan ElapsedTime { get; set; }	
+	public List<TraceItem> TraceItems { get; set; } = new List<TraceItem>();
 
 }
 

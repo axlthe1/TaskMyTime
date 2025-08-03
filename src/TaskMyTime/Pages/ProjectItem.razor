@@ -1,0 +1,84 @@
+@using MudBlazor
+@using TaskMyTime.Interfaces
+@using TaskMyTime.Models
+
+<MudExpansionPanel class="no.mud-expand-icon" @bind-IsExpanded="@isExpandend" DisableRipple="true"
+	DisableExpansion="true">
+	<TitleContent>
+		<MudGrid AlignItems="Center" Justify="@Justify.SpaceBetween" Class="w-100">
+			<MudItem>
+				<MudText Typo="Typo.h6">@project.Id</MudText>
+			</MudItem>
+			<MudItem>
+				<MudTextField @bind-Value="@project.Name" OnBlur="(() => SaveProject(project))" />
+			</MudItem>
+			<MudItem>
+				<MudButton Variant="Variant.Filled" Color="Color.Primary"
+					OnClick="() => { AddTask(project); TaskSections[project.Id].Refresh(); }" Class="mr-2">
+					Aggiungi Task</MudButton>
+			</MudItem>
+			<MudItem>
+				<MudIconButton Icon="@Icon" OnClick="@(() => Toggle())" Size="Size.Medium"
+					Edge="@Edge.End" />
+			</MudItem>
+		</MudGrid>
+	</TitleContent>
+	<ChildContent>
+
+
+		<TaskManager @ref="curentTaskManager" CurrentProject="project"></TaskManager>
+	</ChildContent>
+</MudExpansionPanel>
+
+@code {
+
+	[Parameter]
+	public Project project { get; set; }
+
+	[Inject]
+	private IProjectService _projectService { get; set; }
+
+	[Inject]
+	private ITaskService _taskService { get; set; }
+	private TaskManager curentTaskManager;
+	private bool isExpandend;
+	private Dictionary<int, TaskManager> TaskSections
+	{
+		get;
+		set;
+	} = new Dictionary<int, TaskManager>();
+
+
+
+	async Task AddTask(Project project)
+	{
+
+		var t = new TaskItem
+		{
+			Title = "Nuovo Task",
+			Project = project
+		};
+
+		await _taskService.AddTask(t);
+		StateHasChanged();
+
+	}
+
+	private async Task SaveProject(Project project)
+	{
+		await _projectService.SaveProject(project);
+	}
+
+
+
+	private void Toggle()
+	{
+
+		isExpandend = !isExpandend;
+		StateHasChanged();
+
+	}
+
+	private string Icon => isExpandend ? Icons.Material.Filled.ExpandLess : Icons.Material.Filled.ExpandMore;
+
+}

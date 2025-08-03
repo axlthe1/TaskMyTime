@@ -1,6 +1,42 @@
 ﻿@using TaskMyTime.Interfaces
 @using TaskMyTime.Models
-<h3>TaskManager</h3>
+
+<style>
+	.grid-header-like {
+		background-color: var(--mud-palette-dark-lighten); /* Colore header tabella */
+		color: var(--mud-palette-text-primary);             /* Colore testo coerente */
+		padding: 12px;
+		border-radius: 6px;
+		box-shadow: var(--mud-elevation-1);                 /* Stile ombra come MudTable */
+		height: 45px;
+		margin-bottom: 5px;
+	}
+
+	.grid-cell {
+		background-color: var(--mud-palette-surface);
+		padding: 12px;
+		border-radius: 6px;
+		box-shadow: var(--mud-elevation-0);
+	}
+</style>
+<MudGrid AlignItems="Center" Justify="@Justify.SpaceBetween" Class="w-100">
+	<MudItem  xs="8" sm="4">
+		<MudText Class="grid-header-like" >Task Title</MudText>
+	</MudItem>
+	<MudItem  xs="8" sm="4">
+		<MudText Class="grid-header-like" >Task description</MudText>
+	</MudItem>
+	<MudItem  xs="4" sm="2">
+		<MudText Class="grid-header-like" >Time passed</MudText>
+	</MudItem>
+	<MudItem  xs="4" sm="1">
+		<MudText Class="grid-header-like" ><MudIcon Icon="@Icons.Material.Filled.Timer" /></MudText>
+	</MudItem>
+	<MudItem  xs="4" sm="1">
+		<MudText Class="grid-header-like" ><MudIcon Icon="@Icons.Material.Filled.Delete" /></MudText>
+	</MudItem>
+</MudGrid>
+
 
 
 <!--<MudTable @key="CurrentProject.Id" Items="@_tasks">
@@ -62,6 +98,7 @@
 		await base.OnInitializedAsync();
 	}
 
+	
 
 
 
@@ -71,18 +108,7 @@
 	}
 
 
-	void AddTask()
-	{
-
-		var t = new TaskItem
-		{
-			Title = "Nuovo Task",
-			Project = CurrentProject,
-		};
-
-		_taskService.AddTask(t);
-		_tasks.Add(t);
-	}
+	
 
 	public async Task Refresh()
 	{

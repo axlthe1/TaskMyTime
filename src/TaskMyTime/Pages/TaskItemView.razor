@@ -3,16 +3,16 @@
 @using TaskMyTime.Models
 
 <MudGrid AlignItems="Center" Justify="@Justify.SpaceBetween" Class="w-100">
-			<MudItem>
+			<MudItem xs="8" sm="4">
 				<MudTextField @bind-Value="CurrentTask.Title" OnBlur="() => saveTask()" />
 			</MudItem>
-			<MudItem>
+			<MudItem xs="8" sm="4">
 				<MudTextField @bind-Value="CurrentTask.Description" OnBlur="() => saveTask()" />
 			</MudItem>
-			<MudItem>
-				<MudText>@TimerElapsedTime</MudText>
+			<MudItem xs="4" sm="2">
+				<MudText >@TimerElapsedTime</MudText>
 			</MudItem>
-			<MudItem>
+			<MudItem xs="4" sm="1">
 				@if (!CurrentTask.IsTimerRunning)
 			{
 				<MudButton Color="Color.Success" OnClick="@(() => StartTimer())">Avvia</MudButton>
@@ -22,7 +22,7 @@
 				<MudButton Color="Color.Error" OnClick="@(() => StopTimer())">Stop</MudButton>
 			}
 			</MudItem>
-            <MudItem>
+            <MudItem xs="4" sm="1">
                 <MudButton Color="Color.Error" OnClick="@(() => StartTimer())">X</MudButton>
             </MudItem>
 		</MudGrid>

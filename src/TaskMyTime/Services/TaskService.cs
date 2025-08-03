@@ -15,6 +15,8 @@ public class TaskService : ITaskService
 
 	public static TaskItem CurrentRunningTask { get; set; }
 	public static TimeSpan CurrentTimeSpan { get; set; }
+	
+	public static Func<TimeSpan,Task> CurrentUpdateStatusCallback { get; set; } 
 
 	private readonly TaskMyTimeContext _dbContext;
 
@@ -103,10 +105,11 @@ public class TaskService : ITaskService
 
 		if (CurrentRunningTask != null && CurrentRunningTask.Id != task.Id)
 		{
-			StopTimer(CurrentRunningTask,CurrentTimeSpan);
+			await StopTimer(CurrentRunningTask,CurrentTimeSpan);
 		}
 		CurrentTimeSpan = span;
 		CurrentRunningTask = task;
+		CurrentUpdateStatusCallback = updateStatusCallback;
 		task.IsTimerRunning = true;
 		
 
@@ -114,7 +117,8 @@ public class TaskService : ITaskService
 		{
 			if (CurrentRunningTask != null && CurrentRunningTask.IsTimerRunning)
 			{
-				span = span.Add(TimeSpan.FromSeconds(SECONDSDELAY));
+				CurrentTimeSpan = CurrentTimeSpan.Add(TimeSpan.FromSeconds(SECONDSDELAY));
+				span = CurrentTimeSpan;
 				if (updateStatusCallback != null)
 					await updateStatusCallback(span);
 			}
@@ -128,7 +132,7 @@ public class TaskService : ITaskService
 
 	}
 
-	public void StopTimer(TaskItem task,TimeSpan elapsedTime)
+	public async Task StopTimer(TaskItem task,TimeSpan elapsedTime)
 	{
 		if (CurrentRunningTask != null && CurrentRunningTask.Id == task.Id)
 		{
@@ -140,6 +144,9 @@ public class TaskService : ITaskService
 				timer.Dispose();
 				timer = null;
 			}
+			if (CurrentUpdateStatusCallback != null)
+				await CurrentUpdateStatusCallback(CurrentTimeSpan);
+			
 		}
 	}
 }

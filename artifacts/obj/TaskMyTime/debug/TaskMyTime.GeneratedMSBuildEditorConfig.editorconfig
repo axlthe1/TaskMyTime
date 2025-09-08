@@ -31,12 +31,24 @@ build_property.EnableCodeStyleSeverity =
 build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Controls/TimerClock.razor]
+build_metadata.AdditionalFiles.TargetPath = Q29udHJvbHNcVGltZXJDbG9jay5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Layout/MainLayout.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE1haW5MYXlvdXQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Layout/NavMenu.razor]
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE5hdk1lbnUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Pages/Calendar.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2FsZW5kYXIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Pages/DeleteDialog.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGVsZXRlRGlhbG9nLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Pages/Home.razor]
@@ -57,6 +69,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Pages/TaskManager.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVGFza01hbmFnZXIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Pages/TraceManager.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVHJhY2VNYW5hZ2VyLnJhem9y
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/_Imports.razor]

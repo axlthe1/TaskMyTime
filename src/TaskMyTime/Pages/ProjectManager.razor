@@ -3,45 +3,42 @@
 @using TaskMyTime.Interfaces
 @using TaskMyTime.Models
 
-<MudContainer Class="mt-4">
-	<div class="d-flex">
-		<MudText Typo="Typo.h4">Task My time</MudText>
+<MudContainer Fixed="true">
+	<MudToolBar>
+		<MudText>Progetti</MudText>
 		<MudSpacer></MudSpacer>
-		<MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="@AddProject" Class="mr-2">Aggiungi Progetto
+		<MudButton Size="Size.Small" Variant="Variant.Filled" Color="Color.Secondary" OnClick="@AddProject"
+			Class="mr-2">
+			<MudIcon Icon="@Icons.Material.Rounded.Add"></MudIcon>
+			Aggiungi Progetto
 		</MudButton>
-	</div>
-	<MudDivider Class="my-4" />
-	<style>
-		/* Nasconde l'icona di espansione di default */
-		.mud-expand-panel-icon {
-			display: none !important;
-		}
-	</style>
-	<MudExpansionPanels MultiExpansion="true">
 
+	</MudToolBar>
+	<MudExpansionPanels MultiExpansion=false Dense>
 		@foreach (var project in _projects)
-		{					
-			
+		{
+
 			<ProjectItem project="@project"></ProjectItem>
-			
 
 			index++;
 		}
 	</MudExpansionPanels>
+
+
 </MudContainer>
 
 @code {
 	int index = 0;
 	private List<bool> expandedStates;
-	
 
-    [Inject]
+
+	[Inject]
 	private IProjectService _projectService { get; set; }
 
 	[Inject]
 	private ITaskService _taskService { get; set; }
 
-    async Task AddProject()
+	async Task AddProject()
 	{
 		var p = new Project()
 		{
@@ -52,7 +49,7 @@
 		StateHasChanged();
 
 	}
-	
+
 
 	private List<Project> _projects;
 	protected override async Task OnInitializedAsync()
@@ -61,8 +58,8 @@
 		await base.OnInitializedAsync();
 	}
 
-	
-	
+
+
 
 
 }

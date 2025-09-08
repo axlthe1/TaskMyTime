@@ -15,8 +15,8 @@ public class TaskService : ITaskService
 
 	public static TaskItem CurrentRunningTask { get; set; }
 	public static TimeSpan CurrentTimeSpan { get; set; }
-	
-	public static Func<TimeSpan,Task> CurrentUpdateStatusCallback { get; set; } 
+
+	public static Func<TimeSpan, Task> CurrentUpdateStatusCallback { get; set; }
 
 	private readonly TaskMyTimeContext _dbContext;
 
@@ -34,6 +34,7 @@ public class TaskService : ITaskService
 	public async Task AddTask(TaskItem task)
 	{
 		_dbContext.Tasks.Add(task);
+		_dbContext.Update(task.Project);
 		await _dbContext.SaveChangesAsync();
 	}
 
@@ -70,9 +71,9 @@ public class TaskService : ITaskService
 	public TimeSpan UpdateTaskElapsedTime(TaskItem task, TimeSpan elapsedTime, bool inserTrace = false)
 	{
 
-		
-		DateTime actualEndDate =  DateTime.Now;
-		
+
+		DateTime actualEndDate = DateTime.Now;
+
 
 
 
@@ -88,10 +89,10 @@ public class TaskService : ITaskService
 				ElapsedTime = elapsedTime,
 				InsertDate = DateTime.Now
 			});
-			
+
 		}
 
-		task.ElapsedTime.Add(elapsedTime);		
+		task.ElapsedTime.Add(elapsedTime);
 		task.ElapsedTime = elapsedTime;
 		_dbContext.SaveChanges();
 
@@ -99,19 +100,19 @@ public class TaskService : ITaskService
 
 	}
 
-	public async Task StartTimer(TaskItem task,TimeSpan span, Func<TimeSpan,Task> updateStatusCallback = null)
+	public async Task StartTimer(TaskItem task, TimeSpan span, Func<TimeSpan, Task> updateStatusCallback = null)
 	{
 
 
 		if (CurrentRunningTask != null && CurrentRunningTask.Id != task.Id)
 		{
-			await StopTimer(CurrentRunningTask,CurrentTimeSpan);
+			await StopTimer(CurrentRunningTask, CurrentTimeSpan);
 		}
 		CurrentTimeSpan = span;
 		CurrentRunningTask = task;
 		CurrentUpdateStatusCallback = updateStatusCallback;
 		task.IsTimerRunning = true;
-		
+
 
 		timer = new Timer(async (object? context) =>
 		{
@@ -124,7 +125,7 @@ public class TaskService : ITaskService
 			}
 		}, null, TimeSpan.FromSeconds(SECONDSDELAY), TimeSpan.FromSeconds(SECONDSDELAY));
 
-		
+
 	}
 
 	private void UpdateCurrentStartedTask(object? context)
@@ -132,7 +133,7 @@ public class TaskService : ITaskService
 
 	}
 
-	public async Task StopTimer(TaskItem task,TimeSpan elapsedTime)
+	public async Task StopTimer(TaskItem task, TimeSpan elapsedTime)
 	{
 		if (CurrentRunningTask != null && CurrentRunningTask.Id == task.Id)
 		{
@@ -146,7 +147,17 @@ public class TaskService : ITaskService
 			}
 			if (CurrentUpdateStatusCallback != null)
 				await CurrentUpdateStatusCallback(CurrentTimeSpan);
-			
+
 		}
+	}
+
+	public async Task RemoveTask(Project project, TaskItem task)
+	{
+		var t = _dbContext.Tasks.FirstOrDefault(p => p.Id == task.Id);
+		_dbContext.Tasks.Remove(t);
+
+		project.TaskItems.Remove(task);
+
+		await _dbContext.SaveChangesAsync();
 	}
 }

@@ -1,0 +1,23 @@
+@if (Tracce != null && Tracce.Any())
+{
+    <MudList T="MudTooltip">
+        @foreach (var traccia in Tracce)
+        {
+            <MudListItem>
+                <MudTooltip Text="@traccia.CurrentTask.Title">      
+                        <MudChip Color="Color.Primary" >@traccia.ElapsedTime</MudChip>                   
+                </MudTooltip>
+            </MudListItem>
+
+        }
+    </MudList>
+}
+else
+{
+    <span>-</span>
+}
+
+@code {
+    [Parameter]
+    public List<TraceItem> Tracce { get; set; } = new();
+}

@@ -15,7 +15,7 @@ public class ProjectService : IProjectService
 	}
 	public async Task<List<Project>> GetProjects()
 	{
-		return await _dbContext.Projects.ToListAsync();
+		return await _dbContext.Projects.Include(p=> p.TaskItems).ToListAsync();
 	}
 
 	public async Task SaveProject(Project project)

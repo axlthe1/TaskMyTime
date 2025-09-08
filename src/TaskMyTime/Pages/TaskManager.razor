@@ -1,124 +1,68 @@
-﻿@using TaskMyTime.Interfaces
+﻿@using System.ComponentModel.DataAnnotations
+@using TaskMyTime.Interfaces
 @using TaskMyTime.Models
+@using MudBlazor
 
 <style>
-	.grid-header-like {
-		background-color: var(--mud-palette-dark-lighten); /* Colore header tabella */
-		color: var(--mud-palette-text-primary);             /* Colore testo coerente */
-		padding: 12px;
-		border-radius: 6px;
-		box-shadow: var(--mud-elevation-1);                 /* Stile ombra come MudTable */
-		height: 45px;
-		margin-bottom: 5px;
+	.mud-grid{
+		margin-left:0px;
+		margin-right:0px;
+		
+		width: auto;
 	}
-
-	.grid-cell {
-		background-color: var(--mud-palette-surface);
-		padding: 12px;
-		border-radius: 6px;
-		box-shadow: var(--mud-elevation-0);
+	.grid-header-like {
+		background-color: var(--mud-palette-secondary-hover); /* Colore header tabella */
+		padding:5px;
+	}
+	.taskElement{
+		padding: 5px;
 	}
 </style>
-<MudGrid AlignItems="Center" Justify="@Justify.SpaceBetween" Class="w-100">
-	<MudItem  xs="8" sm="4">
-		<MudText Class="grid-header-like" >Task Title</MudText>
+<MudGrid Spacing="0" Justify="@Justify.SpaceBetween" >
+	<MudItem Class="grid-header-like" xs="8" sm="4">
+		 <MudText >Task Title</MudText>
 	</MudItem>
-	<MudItem  xs="8" sm="4">
-		<MudText Class="grid-header-like" >Task description</MudText>
+	<MudItem class="grid-header-like" xs="8" sm="4">
+		<MudText >Task description</MudText>
 	</MudItem>
-	<MudItem  xs="4" sm="2">
-		<MudText Class="grid-header-like" >Time passed</MudText>
+	<MudItem Class="grid-header-like"  xs="4" sm="2">
+		<MudText >Elapsed</MudText>
 	</MudItem>
-	<MudItem  xs="4" sm="1">
-		<MudText Class="grid-header-like" ><MudIcon Icon="@Icons.Material.Filled.Timer" /></MudText>
+	<MudItem class="grid-header-like" xs="4" sm="2">
+		<MudText >Actions</MudText>
 	</MudItem>
-	<MudItem  xs="4" sm="1">
-		<MudText Class="grid-header-like" ><MudIcon Icon="@Icons.Material.Filled.Delete" /></MudText>
-	</MudItem>
-</MudGrid>
-
-
-
-<!--<MudTable @key="CurrentProject.Id" Items="@_tasks">
-	<HeaderContent>
-		<MudTh>Titolo</MudTh>
-		<MudTh>Descrizione</MudTh>		
-		<MudTh>Tempo Trascorso</MudTh>
-		<MudTh>Azioni</MudTh>
-		<MudTh>Cancella</MudTh>
-	</HeaderContent>
-	<RowTemplate>
-		<MudTd>
-			<MudTextField @bind-Value="context.Title" OnBlur="() => saveTask(context)" />
-		</MudTd>
-		<MudTd>
-			<MudTextField @bind-Value="context.Description" OnBlur="() => saveTask(context)" />
-		</MudTd>
-		<MudTd>
-			<MudText>@context.ElapsedTime</MudText>
-		</MudTd>
-		<MudTd>
-			@if (!context.IsTimerRunning)
-			{
-				<MudButton Color="Color.Success" OnClick="@(() => StartTimer(context))">Avvia</MudButton>
-			}
-			else
-			{
-				<MudButton Color="Color.Error" OnClick="@(() => StopTimer(context))">Stop</MudButton>
-			}
-		</MudTd>
-		<MudTd>
-			<MudButton Color="Color.Error" OnClick="@(() => StartTimer(context))">X</MudButton>
-		</MudTd>
-	</RowTemplate>
-</MudTable>-->
-@foreach (var task in _tasks)
+	@foreach (var task in CurrentTaskItems)
 		{					
 			
-			<TaskItemView CurrentProject="@CurrentProject" CurrentTask="@task" ></TaskItemView>
+			<TaskItemView CurrentProject="@CurrentProject" CurrentTask="@task" OnDeleted="HandleChildDeleted" ></TaskItemView>
 			
 		}
+</MudGrid>
+
 @code {
 
-	DateTime _startDate = DateTime.Now;
 
+	[Required]
+	[Parameter]
+	public List<TaskItem> CurrentTaskItems {get;set;}
+	[Required]
 	[Parameter]
 	public Project CurrentProject { get; set; }
 
-	[Inject]
-	private ITaskService _taskService { get; set; }
-
-	private List<TaskItem> _tasks;
-	private List<TaskItem> _taskToUpdate;
-	private Timer timer;
-
 	protected override async Task OnInitializedAsync()
 	{
-		_tasks = await _taskService.GetTasks(CurrentProject);
+		
 		await base.OnInitializedAsync();
+
 	}
 
-	
-
-
-
-	private async Task saveTask(object task)
-	{
-		await _taskService.SaveTaskAsync(task as TaskItem);
-	}
-
-
-	
-
-	public async Task Refresh()
-	{
-		_tasks = await _taskService.GetTasks(CurrentProject);
+	private void HandleChildDeleted()
+    {
 		StateHasChanged();
-	}
-
+        // Puoi anche rimuoverlo da una lista, aggiornare la UI, ecc.
+    }
 	~TaskManager()
 	{
-		if (timer != null)
-			timer.Dispose();
+
 	}
 }

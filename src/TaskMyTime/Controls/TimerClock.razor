@@ -1,0 +1,94 @@
+@using System.Globalization
+
+<div class="timer-clock @Class" style="width:@(Size)px;height:@(Size)px;@Style">
+  <svg viewBox="0 0 100 100" class="clock-svg" preserveAspectRatio="xMidYMid meet">
+    <!-- BORDO ESTERNO -->
+    <circle cx="50" cy="50" r="46" class="face"/>
+
+    <!-- ANELLO PROGRESSO (se Duration è presente) -->
+    @if (Duration.HasValue)
+    {
+      <circle cx="50" cy="50" r="42" class="progress"
+              style="stroke-dasharray:@_circ; stroke-dashoffset:@(_circ * (1 - Progress));"/>
+    }
+
+    <!-- TACCHE -->
+    @for (int i = 0; i < 12; i++)
+    {
+      var angle = i * 30;
+      <line x1="50" y1="8" x2="50" y2="13" class="tick" transform="rotate(@angle 50 50)"/>
+    }
+
+    <!-- LANCETTA -->
+    <g class="hand-group" transform="rotate(@(HandAngle.ToString("F2", CultureInfo.InvariantCulture)) 50 50)">
+      <line x1="50" y1="50" x2="50" y2="18" class="hand"/>
+      <circle cx="50" cy="50" r="2.6" class="pivot"/>
+    </g>
+  </svg>
+
+  @if (ShowLabel)
+  {
+    <div class="time-label">@FormatTime(Value)</div>
+  }
+</div>
+
+@code {
+  private readonly double _circ = 2 * Math.PI * 42;
+
+  [Parameter] public TimeSpan Value { get; set; }           // aggiornato dal parent
+  [Parameter] public TimeSpan? Duration { get; set; }       // opzionale: per anello/progresso
+  [Parameter] public bool CountDown { get; set; } = true;   // direzione anello/lancetta quando c'è Duration
+  [Parameter] public bool ShowLabel { get; set; } = true;
+  [Parameter] public int Size { get; set; } = 72;
+  [Parameter] public string? Class { get; set; }
+  [Parameter] public string? Style { get; set; }
+
+  private double? DurationSeconds => Duration?.TotalSeconds;
+
+  private double Progress =>
+      DurationSeconds is null ? 0 : Math.Clamp(Value.TotalSeconds / DurationSeconds.Value, 0, 1);
+
+  private double HandAngle
+  {
+    get
+    {
+      if (DurationSeconds is null)
+      {
+        // cronometro infinito: 6° al secondo
+        return (Value.TotalSeconds * 6) % 360;
+      }
+      var ratio = Math.Clamp(Value.TotalSeconds / DurationSeconds.Value, 0, 1);
+      return CountDown ? 360 * (1 - ratio) : 360 * ratio;
+    }
+  }
+
+  private static string FormatTime(TimeSpan t)
+  {
+    var total = (int)Math.Ceiling(t.TotalSeconds);
+    var h = total / 3600;
+    var m = (total % 3600) / 60;
+    var s = total % 60;
+    return h > 0 ? $"{h:00}:{m:00}:{s:00}" : $"{m:00}:{s:00}";
+  }
+}
+
+<style>
+.timer-clock { display:inline-grid; place-items:center; color:inherit; }
+.clock-svg { width:100%; height:100%; overflow:hidden; }
+.face, .progress, .tick, .hand { vector-effect: non-scaling-stroke; }
+
+.face { fill:none; stroke:currentColor; opacity:.25; stroke-width:2; }
+.progress {
+  fill:none; stroke:currentColor; stroke-width:6; stroke-linecap:round;
+  transform:rotate(-90deg); transform-origin:50% 50%;
+  transition: stroke-dashoffset .08s linear;
+}
+.tick { stroke:currentColor; opacity:.4; stroke-width:2; }
+.hand { stroke:currentColor; stroke-width:3.5; stroke-linecap:round; }
+.pivot { fill:currentColor; }
+.hand-group { transition: transform .12s linear; } /* aggiorna morbido quando Value cambia */
+.time-label {
+  margin-top:.25rem; font-weight:600;
+  font-feature-settings:"tnum"; font-variant-numeric:tabular-nums; line-height:1;
+}
+</style>

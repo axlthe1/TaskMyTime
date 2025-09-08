@@ -1,21 +1,46 @@
-﻿@inherits LayoutComponentBase
+﻿@using TaskMyTime.Context
+@using TaskMyTime.Interfaces
+@inherits LayoutComponentBase
 
-<MudThemeProvider Theme="@_theme" IsDarkMode="_isDarkMode"/>
-<MudPopoverProvider/>
-<MudDialogProvider/>
-<MudSnackbarProvider/>
+<MudThemeProvider Theme="@_theme" IsDarkMode="_isDarkMode" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
 <MudLayout>
-	<MudAppBar Elevation="1">
-		<MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="@((e) => DrawerToggle())"/>
+	<MudAppBar Elevation="1" Dense="true">
+		<MudMenu Dense Variant="Variant.Text" Size="Size.Medium" Color="Color.Inherit"
+			Icon="@Icons.Material.Filled.Menu">
+			<MudMenu StartIcon="@Icons.Material.TwoTone.Settings" IconColor="Color.Primary" Label="Settings">
+				<MudMenuItem Icon="@(DarkLightModeButtonIcon)" Color="Color.Inherit" OnClick="@DarkModeToggle"
+					Label="Theme" />
+			</MudMenu>
+
+
+			<NavMenu />
+
+
+
+		</MudMenu>
+		@* <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="@((e) => DrawerToggle())"/>
 		<MudText Typo="Typo.h5" Class="ml-3">Application</MudText>
 		<MudSpacer/>
 		<MudIconButton Icon="@(DarkLightModeButtonIcon)" Color="Color.Inherit" OnClick="@DarkModeToggle"/>
-		<MudIconButton Icon="@Icons.Material.Filled.MoreVert" Color="Color.Inherit" Edge="Edge.End"/>
+		<MudIconButton Icon="@Icons.Material.Filled.MoreVert" Color="Color.Inherit" Edge="Edge.End"/> *@
 	</MudAppBar>
-	<MudDrawer id="nav-drawer" @bind-Open="_drawerOpen" ClipMode="DrawerClipMode.Always" Elevation="2">
-		<NavMenu/>
-	</MudDrawer>
-	<MudMainContent Class="mt-16 pa-4">
+<style>
+.background-center-no-scale {
+    background-image: url('img/tmt.svg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: auto;
+    height: 100vh;
+    width: 100%;
+}
+.mud-toolbar{
+	background-color: var(--mud-palette-primary-hover);
+}
+</style>
+	<MudMainContent Class="background-center-no-scale">
 		@Body
 	</MudMainContent>
 </MudLayout>
@@ -28,13 +53,37 @@
 </div>
 
 @code {
+
+	[Inject]
+	private IUserService _userService {get;set;}
+
+	public User CurrentUser { get; set; }
+
 	private bool _drawerOpen = true;
-	private bool _isDarkMode = true;
+	private bool _isDarkMode
+	{
+		get
+		{
+			return CurrentUser.IsDarkMode;
+
+		}
+		set
+		{
+			CurrentUser.IsDarkMode = value;
+			context.Update(CurrentUser);
+			context.SaveChanges();
+		}
+	}
 	private MudTheme? _theme = null;
+
+	[Inject]
+	private TaskMyTimeContext context { get; set; }
 
 	protected override void OnInitialized()
 	{
 		base.OnInitialized();
+
+		CurrentUser = _userService.GetCurrentUser();
 
 		_theme = new()
 		{
@@ -56,17 +105,19 @@
 
 	private readonly PaletteLight _lightPalette = new()
 	{
-		Black = "#110e2d",
+		
+		
+		/*Black = "#110e2d",
 		AppbarText = "#424242",
 		AppbarBackground = "rgba(255,255,255,0.8)",
 		DrawerBackground = "#ffffff",
 		GrayLight = "#e8e8e8",
-		GrayLighter = "#f9f9f9",
+		GrayLighter = "#f9f9f9",*/
 	};
 
 	private readonly PaletteDark _darkPalette = new()
 	{
-		Primary = "#7e6fff",
+		/*Primary = "#7e6fff",
 		Surface = "#1e1e2d",
 		Background = "#1a1a27",
 		BackgroundGray = "#151521",
@@ -90,7 +141,7 @@
 		LinesDefault = "#33323e",
 		TableLines = "#33323e",
 		Divider = "#292838",
-		OverlayLight = "#1e1e2d80",
+		OverlayLight = "#1e1e2d80",*/
 	};
 
 	public string DarkLightModeButtonIcon => _isDarkMode switch

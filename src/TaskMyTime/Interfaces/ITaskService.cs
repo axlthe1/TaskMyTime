@@ -45,6 +45,7 @@ public interface ITaskService
 	/// <returns></returns>
 	TimeSpan UpdateTaskElapsedTime(TaskItem task, TimeSpan elapsedTime, bool inserTrace = false);
 
-	Task StartTimer(TaskItem task,TimeSpan span,Func<TimeSpan,Task> updateStatusCallback = null);
-	Task StopTimer(TaskItem task,TimeSpan span);
+	Task StartTimer(TaskItem task, TimeSpan span, Func<TimeSpan, Task> updateStatusCallback = null);
+	Task StopTimer(TaskItem task, TimeSpan span);
+	Task RemoveTask(Project project, TaskItem task);
 }

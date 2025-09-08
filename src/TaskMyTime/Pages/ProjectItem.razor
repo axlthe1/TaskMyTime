@@ -2,36 +2,40 @@
 @using TaskMyTime.Interfaces
 @using TaskMyTime.Models
 
-<MudExpansionPanel class="no.mud-expand-icon" @bind-IsExpanded="@isExpandend" DisableRipple="true"
-	DisableExpansion="true">
-	<TitleContent>
-		<MudGrid AlignItems="Center" Justify="@Justify.SpaceBetween" Class="w-100">
-			<MudItem>
-				<MudText Typo="Typo.h6">@project.Id</MudText>
-			</MudItem>
-			<MudItem>
-				<MudTextField @bind-Value="@project.Name" OnBlur="(() => SaveProject(project))" />
-			</MudItem>
-			<MudItem>
-				<MudButton Variant="Variant.Filled" Color="Color.Primary"
-					OnClick="() => { AddTask(project); TaskSections[project.Id].Refresh(); }" Class="mr-2">
-					Aggiungi Task</MudButton>
-			</MudItem>
-			<MudItem>
-				<MudIconButton Icon="@Icon" OnClick="@(() => Toggle())" Size="Size.Medium"
-					Edge="@Edge.End" />
-			</MudItem>
-		</MudGrid>
-	</TitleContent>
-	<ChildContent>
+<MudGrid>
+	<MudItem xs="11">
+		<MudExpansionPanel @ref="currentPanel" Dense Gutters="true" Disabled="true" HideIcon="true">
+			<TitleContent>
+				<MudToolBar Gutters="true">
+					<MudText Typo="Typo.body1">@project.Id</MudText>
+					<div style="margin-left:10px;margin-right:10px;width:100%;">
+						<MudTextField @onclick:stopPropagation @bind-Value="@project.Name"
+							OnBlur="(() => SaveProject(project))" />
+					</div>
+					<MudSpacer></MudSpacer>
 
-
-		<TaskManager @ref="curentTaskManager" CurrentProject="project"></TaskManager>
-	</ChildContent>
-</MudExpansionPanel>
-
+					<MudButton Size="Size.Small" ButtonType="ButtonType.Button" Variant="Variant.Outlined"
+						Disabled="false" Color="Color.Tertiary" Edge="@Edge.End" OnClick="() => {AddTask(project);}"
+						Class="mr-2">
+						<MudIcon Icon="@Icons.Material.Rounded.Add"></MudIcon>
+						Aggiungi Task
+					</MudButton>
+				</MudToolBar>
+			</TitleContent>
+			<ChildContent>
+				<TaskManager @ref="curentTaskManager" CurrentProject="@project" CurrentTaskItems="@project.TaskItems">
+				</TaskManager>
+			</ChildContent>
+		</MudExpansionPanel>
+	</MudItem>
+	<MudItem xs="1">
+		<MudIconButton @ref="iconButton" Icon="@Icons.Material.Rounded.ArrowDownward" OnClick="Open"></MudIconButton>
+	</MudItem>
+</MudGrid>
 @code {
 
+	MudIconButton iconButton { get; set; }
+	MudExpansionPanel currentPanel { get; set; }
 	[Parameter]
 	public Project project { get; set; }
 
@@ -59,6 +63,7 @@
 			Project = project
 		};
 
+		project.TaskItems.Add(t);
 		await _taskService.AddTask(t);
 		StateHasChanged();
 
@@ -67,6 +72,7 @@
 	private async Task SaveProject(Project project)
 	{
 		await _projectService.SaveProject(project);
+		StateHasChanged();
 	}
 
 
@@ -79,6 +85,14 @@
 
 	}
 
-	private string Icon => isExpandend ? Icons.Material.Filled.ExpandLess : Icons.Material.Filled.ExpandMore;
 
+
+	private string Icon => isExpandend ? Icons.Material.Filled.ExpandLess : Icons.Material.Filled.ExpandMore;
+	private void Open(MouseEventArgs args)
+	{
+		currentPanel.Expanded = !currentPanel.Expanded;
+		currentPanel.Disabled = !currentPanel.Disabled;
+
+		iconButton.Icon = currentPanel.Expanded? Icons.Material.Rounded.ArrowUpward: Icons.Material.Rounded.ArrowDownward;
+	}
 }

@@ -25,6 +25,10 @@
       "PackagePath": "staticwebassets\\css\\app.css"
     },
     {
+      "Id": "C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\img\\tmt.svg",
+      "PackagePath": "staticwebassets\\img\\tmt.svg"
+    },
+    {
       "Id": "C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\index.html",
       "PackagePath": "staticwebassets\\index.html"
     }

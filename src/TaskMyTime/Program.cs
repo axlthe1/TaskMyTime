@@ -20,6 +20,8 @@ public class Program
 
 		appBuilder.Services.AddTransient<IProjectService, ProjectService>();
 		appBuilder.Services.AddTransient<ITaskService, TaskService>();
+		appBuilder.Services.AddTransient<ITraceService, TraceService>();
+		appBuilder.Services.AddTransient<IUserService,UserService>();
 		appBuilder.Services.AddDbContext<TaskMyTimeContext>();
 
 		appBuilder.RootComponents.Add<App>("app");
@@ -27,6 +29,7 @@ public class Program
 		var app = appBuilder.Build();
 
 		app.MainWindow
+			//.SetIconFile("tmt.ico")
 			.SetSize(1400, 800)
 			.SetDevToolsEnabled(true)
 			.SetLogVerbosity(0)

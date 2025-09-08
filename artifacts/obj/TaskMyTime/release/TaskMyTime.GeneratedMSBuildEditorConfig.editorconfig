@@ -1,0 +1,68 @@
+is_global = true
+build_property.EnableAotAnalyzer = 
+build_property.EnableSingleFileAnalyzer = true
+build_property.EnableTrimAnalyzer = 
+build_property.IncludeAllContentForSelfExtract = 
+build_property.MudDebugAnalyzer = 
+build_property.MudAllowedAttributePattern = 
+build_property.MudAllowedAttributeList = 
+build_property.TargetFramework = net9.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows,browser
+build_property.RootNamespace = TaskMyTime
+build_property.RootNamespace = TaskMyTime
+build_property.ProjectDir = C:\Users\a.giudici\Documents\TaskMyTyime\TaskMyTime\src\TaskMyTime\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 9.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\a.giudici\Documents\TaskMyTyime\TaskMyTime\src\TaskMyTime
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/App.razor]
+build_metadata.AdditionalFiles.TargetPath = QXBwLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Layout/MainLayout.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE1haW5MYXlvdXQucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Layout/NavMenu.razor]
+build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE5hdk1lbnUucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Pages/DeleteDialog.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcRGVsZXRlRGlhbG9nLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Pages/Home.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcSG9tZS5yYXpvcg==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Pages/ProjectItem.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvamVjdEl0ZW0ucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Pages/ProjectManager.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcUHJvamVjdE1hbmFnZXIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Pages/TaskItemView.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVGFza0l0ZW1WaWV3LnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Pages/TaskManager.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVGFza01hbmFnZXIucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/_Imports.razor]
+build_metadata.AdditionalFiles.TargetPath = X0ltcG9ydHMucmF6b3I=
+build_metadata.AdditionalFiles.CssScope = 

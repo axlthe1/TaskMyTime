@@ -1,43 +1,48 @@
 @using MudBlazor
 @using TaskMyTime.Interfaces
 @using TaskMyTime.Models
+@using TaskMyTime.Controls
 
-<MudGrid AlignItems="Center" Justify="@Justify.SpaceBetween" Class="w-100">
-			<MudItem xs="8" sm="4">
-				<MudTextField @bind-Value="CurrentTask.Title" OnBlur="() => saveTask()" />
-			</MudItem>
-			<MudItem xs="8" sm="4">
-				<MudTextField @bind-Value="CurrentTask.Description" OnBlur="() => saveTask()" />
-			</MudItem>
-			<MudItem xs="4" sm="2">
-				<MudText >@TimerElapsedTime</MudText>
-			</MudItem>
-			<MudItem xs="4" sm="1">
-				@if (!CurrentTask.IsTimerRunning)
-			{
-				<MudButton Color="Color.Success" OnClick="@(() => StartTimer())">Avvia</MudButton>
-			}
-			else
-			{
-				<MudButton Color="Color.Error" OnClick="@(() => StopTimer())">Stop</MudButton>
-			}
-			</MudItem>
-            <MudItem xs="4" sm="1">
-                <MudButton Color="Color.Error" OnClick="@(() => StartTimer())">X</MudButton>
-            </MudItem>
-		</MudGrid>
+@inject IDialogService DialogService;
 
-        @code {
 
-	DateTime _startDate = DateTime.Now;
-    public TimeSpan TimerElapsedTime { get; set; }
+
+	<MudItem Class="taskElement" xs="8" sm="4">
+		<MudTextField @bind-Value="CurrentTask.Title" Typo="Typo.body1" OnBlur="() => saveTask()" />
+	</MudItem>
+	<MudItem Class="taskElement" xs="8" sm="4">
+		<MudTextField @bind-Value="CurrentTask.Description" Typo="Typo.body1" OnBlur="() => saveTask()" />
+	</MudItem>
+	<MudItem Class="taskElement" xs="4" sm="2">
+		<MudText Align="Align.End">@TimerElapsedTime</MudText>
+	</MudItem>
+	<MudItem xs="4" sm="1">
+		<MudButton Color="Color.Success" hidden="@CurrentTask.IsTimerRunning" OnClick="@(() => StartTimer())">
+			START&nbsp; <MudIcon Icon="@Icons.Material.Filled.Timer" />
+		</MudButton>
+		<MudButton Color="Color.Error" hidden="@(!CurrentTask.IsTimerRunning)" OnClick="@(() => StopTimer())">
+			STOP&nbsp; <TimerClock @ref="clock" Value="@TimerElapsedTime" ShowLabel="false"  Size="20"></TimerClock>
+		</MudButton>
+	</MudItem>
+	<MudItem xs="4" sm="1">
+		<MudButton Color="Color.Error" OnClick="@(() => deleteTask())">
+			<MudIcon Icon="@Icons.Material.Filled.Delete" />
+		</MudButton>
+	</MudItem>
+
+
+@code {
+
+	private TimerClock clock { get; set; }
+	// Removed duplicate MudDialogInstance property to resolve type error
+	[Parameter]
+	public EventCallback OnDeleted { get; set; }
+	public TimeSpan TimerElapsedTime { get; set; }
 	[Parameter]
 	public Project CurrentProject { get; set; }
 
-    	[Parameter]
+	[Parameter]
 	public TaskItem CurrentTask { get; set; }
-
-    public TimeSpan span => CurrentTask.ElapsedTime;
 
 	[Inject]
 	private ITaskService _taskService { get; set; }
@@ -48,14 +53,15 @@
 
 	protected override async Task OnInitializedAsync()
 	{
-		
+
 		await base.OnInitializedAsync();
-       
+
 	}
 
-    protected override void  OnParametersSet()   {
-        TimerElapsedTime = CurrentTask.ElapsedTime;
-    }
+	protected override void OnParametersSet()
+	{
+		TimerElapsedTime = CurrentTask.ElapsedTime;
+	}
 
 
 
@@ -68,21 +74,49 @@
 
 	void StartTimer()
 	{
-		_taskService.StartTimer(CurrentTask,TimerElapsedTime, async (TimeSpan span) =>
+		_taskService.StartTimer(CurrentTask, TimerElapsedTime, async (TimeSpan span) =>
 		{
-			await InvokeAsync(() => { 
-                TimerElapsedTime = span;                
-                StateHasChanged();});
+			await InvokeAsync(() =>
+			{
+				TimerElapsedTime = span;
+				StateHasChanged();
+			});
 		});
+		
 
 	}
 
 	void StopTimer()
 	{
-		_taskService.StopTimer(CurrentTask,TimerElapsedTime);
+		_taskService.StopTimer(CurrentTask, TimerElapsedTime);		
 		StateHasChanged();
 	}
-	
 
-    
+
+
+	private async Task deleteTask()
+	{
+
+		var parameters = new DialogParameters<DeleteDialog>
+{
+{ x => x.ContentText, "Do you really want to delete these records? This process cannot be undone." },
+{ x => x.ButtonText, "Delete" },
+{ x => x.Color, Color.Error }
+};
+
+		var options = new DialogOptions() { CloseButton = true, MaxWidth = MaxWidth.ExtraSmall };
+
+		var dialog = await DialogService.ShowAsync<DeleteDialog>("Delete", parameters, options);
+
+
+		var result = await dialog.Result;
+		if (!result.Canceled)
+		{
+			await _taskService.RemoveTask(CurrentProject, CurrentTask);
+			await OnDeleted.InvokeAsync();
+		}
+	}
+
+
+
 }

@@ -9,7 +9,7 @@
       "name": "Blazor Server",
       "type": "coreclr",
       "request": "launch",
-      "preLaunchTask": "build",
+      "preLaunchTask": "build debug",
       "program": "${workspaceFolder}/artifacts/bin/TaskMyTime/debug/TaskMyTime.dll",
       "args": [],
       "cwd": "${workspaceFolder}",

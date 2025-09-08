@@ -86,3 +86,6 @@ c:\Users\a.giudici\Documents\TaskMyTyime\TaskMyTime\artifacts\obj\TaskMyTime\deb
 c:\Users\a.giudici\Documents\TaskMyTyime\TaskMyTime\artifacts\obj\TaskMyTime\debug\TaskMyTime.csproj.Up2Date
 c:\Users\a.giudici\Documents\TaskMyTyime\TaskMyTime\artifacts\obj\TaskMyTime\debug\TaskMyTime.genruntimeconfig.cache
 c:\Users\a.giudici\Documents\TaskMyTyime\TaskMyTime\artifacts\obj\TaskMyTime\debug\ref\TaskMyTime.dll
+C:\Users\a.giudici\Documents\TaskMyTyime\TaskMyTime\artifacts\bin\TaskMyTime\debug\wwwroot\img\tmt.svg
+C:\Users\a.giudici\Documents\TaskMyTyime\TaskMyTime\artifacts\bin\TaskMyTime\debug\wwwroot\img\tmt.svg.gz
+C:\Users\a.giudici\Documents\TaskMyTyime\TaskMyTime\artifacts\obj\TaskMyTime\debug\compressed\xzy10bujxp-8bwpo665u2.gz

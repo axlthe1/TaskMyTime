@@ -3,14 +3,16 @@
 @using TaskMyTime.Interfaces
 @using TaskMyTime.Models
 
-<MudContainer Fixed="true">
+<MudContainer Fixed="true" Gutters="false">
 	<MudToolBar>
 		<MudText>Progetti</MudText>
 		<MudSpacer></MudSpacer>
 		<MudButton Size="Size.Small" Variant="Variant.Filled" Color="Color.Secondary" OnClick="@AddProject"
 			Class="mr-2">
 			<MudIcon Icon="@Icons.Material.Rounded.Add"></MudIcon>
+			<MudText>
 			Aggiungi Progetto
+			</MudText>
 		</MudButton>
 
 	</MudToolBar>

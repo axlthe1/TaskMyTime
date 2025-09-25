@@ -27,19 +27,25 @@
 		<MudIconButton Icon="@(DarkLightModeButtonIcon)" Color="Color.Inherit" OnClick="@DarkModeToggle"/>
 		<MudIconButton Icon="@Icons.Material.Filled.MoreVert" Color="Color.Inherit" Edge="Edge.End"/> *@
 	</MudAppBar>
-<style>
-.background-center-no-scale {
-    background-image: url('img/tmt.svg');
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: auto;
-    height: 100vh;
-    width: 100%;
-}
-.mud-toolbar{
-	background-color: var(--mud-palette-primary-hover);
-}
-</style>
+	<style>
+		.mud-icon-root {
+			font-size: inherit !important;
+		}
+
+		.background-center-no-scale {
+			background-image: url('img/tmt.svg');
+			background-position: center;
+			background-repeat: no-repeat;
+			background-size: auto;
+			height: 100vh;
+			width: 100%;
+		}
+
+		.mud-toolbar {
+			background-color: var(--mud-palette-primary-hover);
+		}
+		
+	</style>
 	<MudMainContent Class="background-center-no-scale">
 		@Body
 	</MudMainContent>
@@ -55,7 +61,7 @@
 @code {
 
 	[Inject]
-	private IUserService _userService {get;set;}
+	private IUserService _userService { get; set; }
 
 	public User CurrentUser { get; set; }
 
@@ -81,6 +87,7 @@
 
 	protected override void OnInitialized()
 	{
+
 		base.OnInitialized();
 
 		CurrentUser = _userService.GetCurrentUser();
@@ -89,6 +96,7 @@
 		{
 			PaletteLight = _lightPalette,
 			PaletteDark = _darkPalette,
+			Typography = _typography,
 			LayoutProperties = new LayoutProperties()
 		};
 	}
@@ -105,8 +113,8 @@
 
 	private readonly PaletteLight _lightPalette = new()
 	{
-		
-		
+
+
 		/*Black = "#110e2d",
 		AppbarText = "#424242",
 		AppbarBackground = "rgba(255,255,255,0.8)",
@@ -143,6 +151,64 @@
 		Divider = "#292838",
 		OverlayLight = "#1e1e2d80",*/
 	};
+
+
+	private Typography _typography = new()
+	{
+		Default = new DefaultTypography()
+		{
+			FontSize = "0.8rem" // più piccolo del default
+		},
+		Body1 = new Body1Typography
+		{
+			FontSize = "0.8rem"
+		},
+		Button = new ButtonTypography
+		{
+			FontSize = "0.8rem"
+		},
+		Body2 = new Body2Typography
+		{
+			FontSize = "0.8rem"
+		},
+		Caption = new CaptionTypography
+		{
+			FontSize = "0.85rem"
+		},
+		Subtitle1 = new Subtitle1Typography
+		{
+			FontSize = "0.75rem"
+		},
+		H1 = new H1Typography
+		{
+			FontSize = "0.9rem"
+		},
+		H2 = new H2Typography
+		{
+			FontSize = "0.85rem"
+		},
+		H3 = new H3Typography { 
+			FontSize = "0.83rem"
+		},
+		H4 = new H4Typography { 
+			FontSize = "0.82rem"
+		},
+		H5 = new H5Typography
+		{
+			FontSize = "0.81rem"
+		},
+		H6 = new H6Typography { 
+			FontSize = "0.815rem"
+		},
+		Overline = new OverlineTypography { 
+			FontSize = "0.7rem"
+		},
+		Subtitle2 = new Subtitle2Typography { 
+			FontSize = "0.75rem"
+		}
+	};
+
+
 
 	public string DarkLightModeButtonIcon => _isDarkMode switch
 	{

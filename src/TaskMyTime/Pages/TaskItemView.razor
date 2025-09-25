@@ -13,20 +13,20 @@
 	<MudItem Class="taskElement" xs="8" sm="4">
 		<MudTextField @bind-Value="CurrentTask.Description" Typo="Typo.body1" OnBlur="() => saveTask()" />
 	</MudItem>
-	<MudItem Class="taskElement" xs="4" sm="2">
+	<MudItem Class="taskElement align-right"  xs="4" sm="2">
 		<MudText Align="Align.End">@TimerElapsedTime</MudText>
 	</MudItem>
 	<MudItem xs="4" sm="1">
 		<MudButton Color="Color.Success" hidden="@CurrentTask.IsTimerRunning" OnClick="@(() => StartTimer())">
-			START&nbsp; <MudIcon Icon="@Icons.Material.Filled.Timer" />
+			 <MudIcon Icon="@Icons.Material.Filled.Timer" /><MudText>&nbsp;START</MudText>
 		</MudButton>
 		<MudButton Color="Color.Error" hidden="@(!CurrentTask.IsTimerRunning)" OnClick="@(() => StopTimer())">
-			STOP&nbsp; <TimerClock @ref="clock" Value="@TimerElapsedTime" ShowLabel="false"  Size="20"></TimerClock>
+			<TimerClock @ref="clock" Value="@TimerElapsedTime" ShowLabel="false"  Size="18"></TimerClock><MudText>&nbsp;STOP </MudText>
 		</MudButton>
 	</MudItem>
 	<MudItem xs="4" sm="1">
 		<MudButton Color="Color.Error" OnClick="@(() => deleteTask())">
-			<MudIcon Icon="@Icons.Material.Filled.Delete" />
+			<MudIcon Icon="@Icons.Material.Filled.Delete" /><MudText>&nbsp;</MudText>
 		</MudButton>
 	</MudItem>
 

@@ -11,14 +11,14 @@
 		width: auto;
 	}
 	.grid-header-like {
-		background-color: var(--mud-palette-secondary-hover); /* Colore header tabella */
+		background-color: var(--mud-palette-primary-hover); /* Colore header tabella */
 		padding:5px;
 	}
 	.taskElement{
 		padding: 5px;
 	}
 </style>
-<MudGrid Spacing="0" Justify="@Justify.SpaceBetween" >
+<MudGrid Spacing="0" >
 	<MudItem Class="grid-header-like" xs="8" sm="4">
 		 <MudText >Task Title</MudText>
 	</MudItem>
@@ -26,7 +26,7 @@
 		<MudText >Task description</MudText>
 	</MudItem>
 	<MudItem Class="grid-header-like"  xs="4" sm="2">
-		<MudText >Elapsed</MudText>
+		<MudText Align="Align.Right" >Elapsed</MudText>
 	</MudItem>
 	<MudItem class="grid-header-like" xs="4" sm="2">
 		<MudText >Actions</MudText>

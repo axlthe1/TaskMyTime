@@ -2,37 +2,40 @@
 @using TaskMyTime.Interfaces
 @using TaskMyTime.Models
 
-<MudGrid>
-	<MudItem xs="11">
-		<MudExpansionPanel @ref="currentPanel" Dense Gutters="true" Disabled="true" HideIcon="true">
-			<TitleContent>
-				<MudToolBar Gutters="true">
-					<MudText Typo="Typo.body1">@project.Id</MudText>
-					<div style="margin-left:10px;margin-right:10px;width:100%;">
-						<MudTextField @onclick:stopPropagation @bind-Value="@project.Name"
-							OnBlur="(() => SaveProject(project))" />
-					</div>
-					<MudSpacer></MudSpacer>
 
-					<MudButton Size="Size.Small" ButtonType="ButtonType.Button" Variant="Variant.Outlined"
-						Disabled="false" Color="Color.Tertiary" Edge="@Edge.End" OnClick="() => {AddTask(project);}"
-						Class="mr-2">
-						<MudIcon Icon="@Icons.Material.Rounded.Add"></MudIcon>
-						Aggiungi Task
-					</MudButton>
-				</MudToolBar>
-			</TitleContent>
-			<ChildContent>
-				<TaskManager @ref="curentTaskManager" CurrentProject="@project" CurrentTaskItems="@project.TaskItems">
-				</TaskManager>
-			</ChildContent>
-		</MudExpansionPanel>
-	</MudItem>
-	<MudItem xs="1">
-		<MudIconButton @ref="iconButton" Icon="@Icons.Material.Rounded.ArrowDownward" OnClick="Open"></MudIconButton>
-	</MudItem>
-</MudGrid>
+<MudExpansionPanel @ref="currentPanel" Dense Gutters="true" Disabled="true" HideIcon="true">
+	<TitleContent>
+		<MudGrid Class="d-flex justify-center align-center" Spacing="1" Justify="Justify.SpaceAround" >
+			<MudItem xs="1">
+				<MudText Typo="Typo.body1">@project.Id</MudText>
+			</MudItem>
+			<MudItem xs="7">				
+					<MudTextField @onclick:stopPropagation @bind-Value="@project.Name"
+						OnBlur="(() => SaveProject(project))" />				
+			</MudItem>
+			<MudItem xs="3" Class="d-flex justify-center align-center" >
+				<MudButton  Size="Size.Small" Variant="Variant.Filled" Disabled="false" Color="Color.Tertiary"
+					 OnClick="() => { AddTask(project); }">
+
+					<MudIcon Icon="@Icons.Material.Rounded.Add"></MudIcon>
+					<MudText Typo="Typo.body1">Aggiungi Task</MudText>
+				</MudButton>
+			</MudItem>
+			<MudItem xs="1">
+				<MudIconButton @ref="iconButton" Icon="@Icon" OnClick="Open"></MudIconButton>
+			</MudItem>
+		</MudGrid>
+	</TitleContent>
+	<ChildContent>
+		<TaskManager @ref="curentTaskManager" CurrentProject="@project" CurrentTaskItems="@project.TaskItems">
+		</TaskManager>
+	</ChildContent>
+</MudExpansionPanel>
+
+
 @code {
+
+	static MudExpansionPanel precedentExpansionPanel;
 
 	MudIconButton iconButton { get; set; }
 	MudExpansionPanel currentPanel { get; set; }
@@ -87,12 +90,15 @@
 
 
 
-	private string Icon => isExpandend ? Icons.Material.Filled.ExpandLess : Icons.Material.Filled.ExpandMore;
+	private string Icon { get; set; } = Icons.Material.Filled.ExpandMore;
 	private void Open(MouseEventArgs args)
 	{
+
+
 		currentPanel.Expanded = !currentPanel.Expanded;
 		currentPanel.Disabled = !currentPanel.Disabled;
 
-		iconButton.Icon = currentPanel.Expanded? Icons.Material.Rounded.ArrowUpward: Icons.Material.Rounded.ArrowDownward;
+		Icon = currentPanel.Expanded ? Icons.Material.Filled.ExpandLess : Icons.Material.Filled.ExpandMore;
+
 	}
 }

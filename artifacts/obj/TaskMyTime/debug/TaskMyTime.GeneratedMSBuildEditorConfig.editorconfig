@@ -39,10 +39,6 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE1haW5MYXlvdXQucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
 
-[C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Layout/NavMenu.razor]
-build_metadata.AdditionalFiles.TargetPath = TGF5b3V0XE5hdk1lbnUucmF6b3I=
-build_metadata.AdditionalFiles.CssScope = 
-
 [C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Pages/Calendar.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcQ2FsZW5kYXIucmF6b3I=
 build_metadata.AdditionalFiles.CssScope = 
@@ -73,6 +69,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Pages/TraceManager.razor]
 build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVHJhY2VNYW5hZ2VyLnJhem9y
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/Pages/UserDialog.razor]
+build_metadata.AdditionalFiles.TargetPath = UGFnZXNcVXNlckRpYWxvZy5yYXpvcg==
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/a.giudici/Documents/TaskMyTyime/TaskMyTime/src/TaskMyTime/_Imports.razor]

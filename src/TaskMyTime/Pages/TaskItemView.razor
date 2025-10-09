@@ -7,16 +7,16 @@
 
 
 
-	<MudItem Class="taskElement" xs="8" sm="4">
-		<MudTextField @bind-Value="CurrentTask.Title" Typo="Typo.body1" OnBlur="() => saveTask()" />
+	<MudItem Class="@($"taskElement {Class}")" xs="8" sm="4">
+		<MudTextField Variant="Variant.Outlined" @bind-Value="CurrentTask.Title" Typo="Typo.body1" OnBlur="() => saveTask()" />
 	</MudItem>
-	<MudItem Class="taskElement" xs="8" sm="4">
-		<MudTextField @bind-Value="CurrentTask.Description" Typo="Typo.body1" OnBlur="() => saveTask()" />
+	<MudItem Class=@($"taskElement {Class}") xs="8" sm="4">
+		<MudTextField Variant="Variant.Outlined" @bind-Value="CurrentTask.Description" Typo="Typo.body1" OnBlur="() => saveTask()" />
 	</MudItem>
-	<MudItem Class="taskElement align-right"  xs="4" sm="2">
-		<MudText Align="Align.End">@TimerElapsedTime</MudText>
+	<MudItem Class=@($"taskElement {Class} align-right")  xs="4" sm="2">
+		<MudText Variant="Variant.Outlined" Align="Align.End">@TimerElapsedTime</MudText>
 	</MudItem>
-	<MudItem xs="4" sm="1">
+	<MudItem Class="@($"{Class}")" xs="4" sm="1">
 		<MudButton Color="Color.Success" hidden="@CurrentTask.IsTimerRunning" OnClick="@(() => StartTimer())">
 			 <MudIcon Icon="@Icons.Material.Filled.Timer" /><MudText>&nbsp;START</MudText>
 		</MudButton>
@@ -24,7 +24,7 @@
 			<TimerClock @ref="clock" Value="@TimerElapsedTime" ShowLabel="false"  Size="18"></TimerClock><MudText>&nbsp;STOP </MudText>
 		</MudButton>
 	</MudItem>
-	<MudItem xs="4" sm="1">
+	<MudItem Class="@($"{Class}")" xs="4" sm="1">
 		<MudButton Color="Color.Error" OnClick="@(() => deleteTask())">
 			<MudIcon Icon="@Icons.Material.Filled.Delete" /><MudText>&nbsp;</MudText>
 		</MudButton>
@@ -33,6 +33,8 @@
 
 @code {
 
+	[Parameter]
+	public string Class {get;set;} = "";
 	private TimerClock clock { get; set; }
 	// Removed duplicate MudDialogInstance property to resolve type error
 	[Parameter]

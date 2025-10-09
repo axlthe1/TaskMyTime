@@ -10,7 +10,7 @@
 				<MudText Typo="Typo.body1">@project.Id</MudText>
 			</MudItem>
 			<MudItem xs="7">				
-					<MudTextField @onclick:stopPropagation @bind-Value="@project.Name"
+					<MudTextField Variant="Variant.Outlined" @onclick:stopPropagation @bind-Value="@project.Name" 
 						OnBlur="(() => SaveProject(project))" />				
 			</MudItem>
 			<MudItem xs="3" Class="d-flex justify-center align-center" >

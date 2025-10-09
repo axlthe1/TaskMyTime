@@ -9,7 +9,7 @@ namespace TaskMyTime.Services;
 public class UserService : IUserService
 {
     private readonly TaskMyTimeContext _dbcontext;
-    
+
     public UserService(TaskMyTimeContext dbcontext)
     {
         _dbcontext = dbcontext;
@@ -22,9 +22,18 @@ public class UserService : IUserService
         {
             currentUser = new User();
             currentUser.IsDarkMode = true;
+            _dbcontext.Add(currentUser);
+            _dbcontext.SaveChanges();
         }
 
         return currentUser;
+    }
+
+    public async Task<bool> SaveCurrentUser(User currentUser)
+    {
+        _dbcontext.Update(currentUser);
+        await _dbcontext.SaveChangesAsync();
+        return true;
     }
 
 }

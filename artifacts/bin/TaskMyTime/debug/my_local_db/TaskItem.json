@@ -5,6 +5,7 @@
     "ElapsedTime": "00:00:00",
     "ExternalId": null,
     "ProjectId": 1,
+    "TaskExternalCode": null,
     "Title": "Nuovo Task"
   },
   {
@@ -13,6 +14,79 @@
     "ElapsedTime": "00:00:00",
     "ExternalId": null,
     "ProjectId": 1,
+    "TaskExternalCode": null,
+    "Title": "Nuovo Task"
+  },
+  {
+    "Id": 3,
+    "Description": "",
+    "ElapsedTime": "00:00:00",
+    "ExternalId": null,
+    "ProjectId": 1,
+    "TaskExternalCode": null,
+    "Title": "Nuovo Task"
+  },
+  {
+    "Id": 4,
+    "Description": "",
+    "ElapsedTime": "00:00:00",
+    "ExternalId": null,
+    "ProjectId": 1,
+    "TaskExternalCode": null,
+    "Title": "Nuovo Task"
+  },
+  {
+    "Id": 5,
+    "Description": "",
+    "ElapsedTime": "00:00:00",
+    "ExternalId": null,
+    "ProjectId": 1,
+    "TaskExternalCode": null,
+    "Title": "Nuovo Task"
+  },
+  {
+    "Id": 6,
+    "Description": "",
+    "ElapsedTime": "00:00:00",
+    "ExternalId": null,
+    "ProjectId": 1,
+    "TaskExternalCode": null,
+    "Title": "Nuovo Task"
+  },
+  {
+    "Id": 7,
+    "Description": "",
+    "ElapsedTime": "00:00:00",
+    "ExternalId": null,
+    "ProjectId": 1,
+    "TaskExternalCode": null,
+    "Title": "Nuovo Task"
+  },
+  {
+    "Id": 8,
+    "Description": "",
+    "ElapsedTime": "00:00:00",
+    "ExternalId": null,
+    "ProjectId": 1,
+    "TaskExternalCode": null,
+    "Title": "Nuovo Task"
+  },
+  {
+    "Id": 9,
+    "Description": "",
+    "ElapsedTime": "00:00:00",
+    "ExternalId": null,
+    "ProjectId": 1,
+    "TaskExternalCode": null,
+    "Title": "Nuovo Task"
+  },
+  {
+    "Id": 10,
+    "Description": "",
+    "ElapsedTime": "00:00:00",
+    "ExternalId": null,
+    "ProjectId": 1,
+    "TaskExternalCode": null,
     "Title": "Nuovo Task"
   }
 ]

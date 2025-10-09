@@ -1,5 +1,7 @@
 ﻿@using TaskMyTime.Context
 @using TaskMyTime.Interfaces
+@using TaskMyTime.Models
+@using TaskMyTime.Pages
 @inherits LayoutComponentBase
 
 <MudThemeProvider Theme="@_theme" IsDarkMode="_isDarkMode" />
@@ -7,25 +9,27 @@
 <MudDialogProvider />
 <MudSnackbarProvider />
 <MudLayout>
+	<style>
+		.mud-input>input.mud-input-root-outlined,
+		div.mud-input-slot.mud-input-root-outlined {
+			padding: 7.5px 7.5px;
+		}
+	</style>
 	<MudAppBar Elevation="1" Dense="true">
-		<MudMenu Dense Variant="Variant.Text" Size="Size.Medium" Color="Color.Inherit"
+		<MudMenu @ref="Menu" Dense Variant="Variant.Text" Size="Size.Medium" Color="Color.Inherit"
 			Icon="@Icons.Material.Filled.Menu">
 			<MudMenu StartIcon="@Icons.Material.TwoTone.Settings" IconColor="Color.Primary" Label="Settings">
 				<MudMenuItem Icon="@(DarkLightModeButtonIcon)" Color="Color.Inherit" OnClick="@DarkModeToggle"
 					Label="Theme" />
+				<MudMenuItem Icon="@Icons.Material.Rounded.SupervisedUserCircle" Color="Color.Inherit"
+					OnClick="@(() => OpenMenuItem())" Label="User config"></MudMenuItem>
 			</MudMenu>
 
-
-			<NavMenu />
-
-
-
+			<MudMenuItem Icon="@Icons.Material.Filled.Task" OnClick="@(() => NavigateToAndClose("tasks"))">Task manager
+			</MudMenuItem>
+			<MudMenuItem Icon="@Icons.Material.Filled.CalendarViewWeek"
+				OnClick="@(()=> NavigateToAndClose("calendar"))">Calendar</MudMenuItem>
 		</MudMenu>
-		@* <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="@((e) => DrawerToggle())"/>
-		<MudText Typo="Typo.h5" Class="ml-3">Application</MudText>
-		<MudSpacer/>
-		<MudIconButton Icon="@(DarkLightModeButtonIcon)" Color="Color.Inherit" OnClick="@DarkModeToggle"/>
-		<MudIconButton Icon="@Icons.Material.Filled.MoreVert" Color="Color.Inherit" Edge="Edge.End"/> *@
 	</MudAppBar>
 	<style>
 		.mud-icon-root {
@@ -44,7 +48,6 @@
 		.mud-toolbar {
 			background-color: var(--mud-palette-primary-hover);
 		}
-		
 	</style>
 	<MudMainContent Class="background-center-no-scale">
 		@Body
@@ -59,6 +62,12 @@
 </div>
 
 @code {
+
+
+	@inject NavigationManager Nav;
+	private MudMenu Menu { get; set; }
+	[Inject]
+	IDialogService DialogService { get; set; }
 
 	[Inject]
 	private IUserService _userService { get; set; }
@@ -92,13 +101,7 @@
 
 		CurrentUser = _userService.GetCurrentUser();
 
-		_theme = new()
-		{
-			PaletteLight = _lightPalette,
-			PaletteDark = _darkPalette,
-			Typography = _typography,
-			LayoutProperties = new LayoutProperties()
-		};
+		_theme = Theme.Current.MudTheme;
 	}
 
 	private void DrawerToggle()
@@ -111,102 +114,13 @@
 		_isDarkMode = !_isDarkMode;
 	}
 
-	private readonly PaletteLight _lightPalette = new()
+
+
+
+	private async Task CloseMenu()
 	{
-
-
-		/*Black = "#110e2d",
-		AppbarText = "#424242",
-		AppbarBackground = "rgba(255,255,255,0.8)",
-		DrawerBackground = "#ffffff",
-		GrayLight = "#e8e8e8",
-		GrayLighter = "#f9f9f9",*/
-	};
-
-	private readonly PaletteDark _darkPalette = new()
-	{
-		/*Primary = "#7e6fff",
-		Surface = "#1e1e2d",
-		Background = "#1a1a27",
-		BackgroundGray = "#151521",
-		AppbarText = "#92929f",
-		AppbarBackground = "rgba(26,26,39,0.8)",
-		DrawerBackground = "#1a1a27",
-		ActionDefault = "#74718e",
-		ActionDisabled = "#9999994d",
-		ActionDisabledBackground = "#605f6d4d",
-		TextPrimary = "#b2b0bf",
-		TextSecondary = "#92929f",
-		TextDisabled = "#ffffff33",
-		DrawerIcon = "#92929f",
-		DrawerText = "#92929f",
-		GrayLight = "#2a2833",
-		GrayLighter = "#1e1e2d",
-		Info = "#4a86ff",
-		Success = "#3dcb6c",
-		Warning = "#ffb545",
-		Error = "#ff3f5f",
-		LinesDefault = "#33323e",
-		TableLines = "#33323e",
-		Divider = "#292838",
-		OverlayLight = "#1e1e2d80",*/
-	};
-
-
-	private Typography _typography = new()
-	{
-		Default = new DefaultTypography()
-		{
-			FontSize = "0.8rem" // più piccolo del default
-		},
-		Body1 = new Body1Typography
-		{
-			FontSize = "0.8rem"
-		},
-		Button = new ButtonTypography
-		{
-			FontSize = "0.8rem"
-		},
-		Body2 = new Body2Typography
-		{
-			FontSize = "0.8rem"
-		},
-		Caption = new CaptionTypography
-		{
-			FontSize = "0.85rem"
-		},
-		Subtitle1 = new Subtitle1Typography
-		{
-			FontSize = "0.75rem"
-		},
-		H1 = new H1Typography
-		{
-			FontSize = "0.9rem"
-		},
-		H2 = new H2Typography
-		{
-			FontSize = "0.85rem"
-		},
-		H3 = new H3Typography { 
-			FontSize = "0.83rem"
-		},
-		H4 = new H4Typography { 
-			FontSize = "0.82rem"
-		},
-		H5 = new H5Typography
-		{
-			FontSize = "0.81rem"
-		},
-		H6 = new H6Typography { 
-			FontSize = "0.815rem"
-		},
-		Overline = new OverlineTypography { 
-			FontSize = "0.7rem"
-		},
-		Subtitle2 = new Subtitle2Typography { 
-			FontSize = "0.75rem"
-		}
-	};
+		await Menu.CloseMenuAsync();
+	}
 
 
 
@@ -215,5 +129,21 @@
 		true => Icons.Material.Rounded.AutoMode,
 		false => Icons.Material.Outlined.DarkMode,
 	};
+	private async Task OpenMenuItem()
+	{
+		DialogParameters<User>? parameters = new DialogParameters<User>();
+		parameters.Add("User", _userService.GetCurrentUser());
+		await Menu.CloseMenuAsync();
+		var dialog = await DialogService.ShowAsync<UserDialog>("User Properties", parameters);
+		var result = await dialog.Result;
 
+	}
+
+	private async Task NavigateToAndClose(string url)
+	{
+		// chiudo prima il menu (se il metodo nella tua versione è async usa CloseMenuAsync)
+		await Menu?.CloseAllMenusAsync();
+		// poi navigo
+		Nav.NavigateTo(url);
+	}
 }

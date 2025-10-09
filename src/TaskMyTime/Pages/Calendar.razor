@@ -2,20 +2,21 @@
 @using System.Globalization
 @using TaskMyTime.Interfaces
 
-<MudPaper Class="pa-4">
+<MudPaper Class="pa-4 calendar-container">
     <MudGrid>
-        <MudItem xs="6">
+        <MudItem xs="4">
             <MudSelect T="int" Label="Mese" @bind-Value="SelectedMonth" Dense="true">
                 @foreach (var i in ListOfMonths)
                 {
-
-                    <MudSelectItem Value="@(i)">@CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(i)</MudSelectItem>
+                    <MudSelectItem Value="@(i)">
+                        @CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(i)
+                    </MudSelectItem>
                 }
             </MudSelect>
         </MudItem>
-        <MudItem xs="6">
-            <MudSelect T="int" Label="Anno" @bind-Value="SelectedYear" Dense="true"
-                OnValueChanged="@(() => UpdateCalendar())">
+
+        <MudItem xs="4">
+            <MudSelect T="int" Label="Anno" @bind-Value="SelectedYear" Dense="true">
                 @foreach (int f in ListOfYears)
                 {
                     <MudSelectItem Value="@(f)">@f</MudSelectItem>
@@ -23,9 +24,27 @@
             </MudSelect>
         </MudItem>
 
+        <MudItem xs="4">
+            <MudSelect T="int" Label="Settimana" @bind-Value="SelectedWeek" Dense="true">
+                @for (int i = 0; i < _calendarMatrix.Count; i++)
+                {
+                    var firstDay = _calendarMatrix[i].FirstOrDefault(d => d.HasValue);
+                    var lastDay = _calendarMatrix[i].LastOrDefault(d => d.HasValue);
+                    string label;
+
+                    if (firstDay.HasValue && lastDay.HasValue)
+                        label = $"{firstDay.Value.Day} {CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(firstDay.Value.Month)} - {lastDay.Value.Day} {CultureInfo.CurrentCulture.DateTimeFormat.GetMonthName(lastDay.Value.Month)}";
+                    else
+                        label = $"Settimana {i + 1}";
+
+                    <MudSelectItem Value="@(i + 1)">@label</MudSelectItem>
+                }
+            </MudSelect>
+        </MudItem>
     </MudGrid>
-    <div class="mud-table mud-elevation-1 mt-4">
-        <table class="mud-table-root">
+
+    <div class="calendar-scroll-area">
+        <table class="mud-table-root calendar-table">
             <thead>
                 <tr>
                     <th>Lunedì</th>
@@ -38,24 +57,21 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach (var week in _calendarMatrix)
+                @if (SelectedWeek > 0 && SelectedWeek <= _calendarMatrix.Count)
                 {
+                    var week = _calendarMatrix[SelectedWeek - 1];
                     <tr>
                         @foreach (var day in week)
                         {
-                            <td style="padding: 8px; text-align: center;">
+                            <td class="calendar-cell" Style="width:14.3%">
                                 @if (day.HasValue)
                                 {
-                                    <MudCard>
+                                    <MudCard Class="calendar-card" Style=" display: flex; flex-direction: column;">
                                         <MudCardHeader>
-                                            <MudText>@day.Value.Day</MudText>
-
+                                            <MudText Typo="Typo.h6">@day.Value.Day</MudText>
                                         </MudCardHeader>
-                                        <MudCardContent>
-                                            @if (day.HasValue)
-                                            {      
-                                              <TraceManager Tracce="@(GetDayTrace(day.Value.Day))" />
-                                            }
+                                        <MudCardContent  Style="overflow-y: auto; flex:auto;  height:100px" >
+                                            <TraceManager  Tracce="@(GetDayTrace(day.Value.Day))" />
                                         </MudCardContent>
                                     </MudCard>
                                 }
@@ -68,90 +84,128 @@
     </div>
 </MudPaper>
 
+<style>
+    /* 📦 contenitore principale a piena altezza */
+    .calendar-container {
+        display: flex;
+        flex-direction: column;
+        height: calc(100vh - 70px); /* tutto lo schermo */
+        overflow: hidden;
+    }
+
+    /* 🧭 area scrollabile */
+    .calendar-scroll-area {
+        flex: 1;
+        overflow: auto; /* scroll verticale/orizzontale */
+        margin-top: 1rem;
+    }
+
+    /* 🗓️ tabella responsive */
+    .calendar-table {
+        width: 100%;
+        min-width: 900px; /* per evitare compressione estrema */
+        border-collapse: collapse;
+        height:90%;
+    }
+
+    .calendar-table th {
+        position: sticky;
+        top: 0;
+        background: var(--mud-palette-background);
+        z-index: 2;
+        text-align: center;
+        padding: 12px;
+    }
+
+    .calendar-cell {
+        padding: 8px;
+        vertical-align: top;
+        text-align: center;
+        height: 100%;
+    }
+
+    .calendar-card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: var(--mud-elevation-1);
+    }
+</style>
 
 @code {
     [Inject]
     private ITraceService _traceService { get; set; }
+
     private int _selectedMonth = DateTime.Today.Month;
     private int _selectedYear = DateTime.Today.Year;
+    private int _selectedWeek = 1;
 
-    private List<TraceItem> _tracesMonth;
+    private List<TraceItem> _tracesMonth = new();
+    private List<List<DateTime?>> _calendarMatrix = new();
+
+    private int _minYear = DateTime.Today.Year - 5;
+    private int _maxYear = DateTime.Today.Year + 5;
+
+    public List<int> ListOfMonths = new();
+    public List<int> ListOfYears = new();
+
     public int SelectedYear
     {
-        get { return _selectedYear; }
-        set
-        {
-            _selectedYear = value;
-            UpdateCalendar();
-        }
+        get => _selectedYear;
+        set { _selectedYear = value; UpdateCalendar(); }
     }
 
     public int SelectedMonth
     {
-        get { return _selectedMonth; }
-        set
-        {
-            _selectedMonth = value;
-            UpdateCalendar();
-        }
+        get => _selectedMonth;
+        set { _selectedMonth = value; UpdateCalendar(); }
     }
-    private int _minYear = DateTime.Today.Year - 5;
-    private int _maxYear = DateTime.Today.Year + 5;
 
-    private List<List<DateTime?>> _calendarMatrix = new();
+    public int SelectedWeek
+    {
+        get => _selectedWeek;
+        set => _selectedWeek = value;
+    }
 
-    public List<int> ListOfMonths = new List<int>();
-    public List<int> ListOfYears = new List<int>();
     protected override void OnInitialized()
     {
         base.OnInitialized();
+
         if (ListOfYears.Count == 0)
         {
             for (int m = 1; m <= 12; m++)
-            {
                 ListOfMonths.Add(m);
-            }
-            for (int y = _minYear; y <= _maxYear; y++)
-            {
-                ListOfYears.Add(y);
-            }
-        }
 
+            for (int y = _minYear; y <= _maxYear; y++)
+                ListOfYears.Add(y);
+        }
 
         UpdateCalendar();
     }
 
-
-
     private List<TraceItem> GetDayTrace(int day)
     {
-        return _tracesMonth.Where(p => p.InsertDate.Day == day).ToList();
+        return _tracesMonth?.Where(p => p.InsertDate.Day == day).ToList() ?? new();
     }
-
 
     private void UpdateCalendar()
     {
         _calendarMatrix.Clear();
-
-
         _tracesMonth = _traceService.GetMonthTrace(_selectedMonth, _selectedYear);
 
         var firstDayOfMonth = new DateTime(_selectedYear, _selectedMonth, 1);
         var daysInMonth = DateTime.DaysInMonth(_selectedYear, _selectedMonth);
 
         var currentWeek = new List<DateTime?>();
-        int dayOfWeekIndex = ((int)firstDayOfMonth.DayOfWeek + 6) % 7; // Convert Sunday=0 to Sunday=6
+        int dayOfWeekIndex = ((int)firstDayOfMonth.DayOfWeek + 6) % 7; // Lunedì=0
 
-        // Fill initial empty days
         for (int i = 0; i < dayOfWeekIndex; i++)
-        {
             currentWeek.Add(null);
-        }
 
         for (int day = 1; day <= daysInMonth; day++)
         {
             currentWeek.Add(new DateTime(_selectedYear, _selectedMonth, day));
-
             if (currentWeek.Count == 7)
             {
                 _calendarMatrix.Add(currentWeek);
@@ -162,10 +216,10 @@
         if (currentWeek.Any())
         {
             while (currentWeek.Count < 7)
-            {
                 currentWeek.Add(null);
-            }
             _calendarMatrix.Add(currentWeek);
         }
+
+        _selectedWeek = 1;
     }
 }

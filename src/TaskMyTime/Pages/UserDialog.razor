@@ -1,0 +1,60 @@
+@using TaskMyTime.Interfaces
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">
+            <MudIcon Icon="@Icons.Material.Filled.SupervisedUserCircle" Class="mr-3 mb-n1" />
+            User Config
+        </MudText>
+    </TitleContent>
+    <DialogContent>
+    <MudInputLabel>
+            <MudTextField @bind-Value="@User.UserName" Label="User name" Variant="Variant.Outlined" ReadOnly="false" />
+        </MudInputLabel>
+        <MudInputLabel>
+
+            <MudTextField @bind-Value="@User.Name" Label="Name" Variant="Variant.Outlined" ReadOnly="false" />
+        </MudInputLabel>
+        <MudInputLabel>
+
+            <MudTextField @bind-Value="@User.Surname" Label="Surname" Variant="Variant.Outlined" ReadOnly="false" />
+        </MudInputLabel>
+        <MudInputLabel>
+
+            <MudCheckBox @bind-Value="@User.IsYouTrackEanbled" Variant="Variant.Outlined"
+                Label="You track integration enabled" ReadOnly="false" />
+        </MudInputLabel>
+        <MudInputLabel>
+
+            <MudTextField @bind-Value="@User.YoutrackLink" Label="Youtrack Link" Variant="Variant.Outlined"
+                ReadOnly="false" />
+        </MudInputLabel>
+        <MudInputLabel>
+
+            <MudTextField @bind-Value="@User.YoutrackKey" Label="Youtrack key" InputType="InputType.Password"
+                Variant="Variant.Outlined" ReadOnly="false" />
+        </MudInputLabel>
+    </DialogContent>
+    <DialogActions>
+        <MudButton Color="Color.Error" OnClick="Cancel">Cancel</MudButton>
+        <MudButton Color="Color.Success" OnClick="SaveUser">Save Properties</MudButton>
+    </DialogActions>
+</MudDialog>
+@code {
+    [Inject]
+    IUserService userService { get; set; }
+
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; }
+
+    [Parameter]
+    public User User { get; set; } = new User();
+
+    private void Cancel() => MudDialog.Cancel();
+
+
+    private void SaveUser(MouseEventArgs args)
+    {
+        userService.SaveCurrentUser(User);
+        MudDialog.Close();
+    }
+}

@@ -1,10 +1,7 @@
 [
   {
     "Id": 1,
-    "Name": "Nuovo Progetto"
-  },
-  {
-    "Id": 2,
-    "Name": "Nuovo Progetto"
+    "Name": "Nuovo Progetto",
+    "ProjectExternalCode": ""
   }
 ]

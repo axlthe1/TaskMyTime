@@ -17,8 +17,15 @@
 	.taskElement{
 		padding: 5px;
 	}
+	.odd{
+background-color: var(--mud-palette-primary-hover); 
+	}
+
+	.even{
+
+	}
 </style>
-<MudGrid Spacing="0" >
+<MudGrid  Spacing="0" >
 	<MudItem Class="grid-header-like" xs="8" sm="4">
 		 <MudText >Task Title</MudText>
 	</MudItem>
@@ -31,10 +38,14 @@
 	<MudItem class="grid-header-like" xs="4" sm="2">
 		<MudText >Actions</MudText>
 	</MudItem>
+	@code{
+		int counter = 0;
+	}
 	@foreach (var task in CurrentTaskItems)
-		{					
+		{
+			counter++;					
 			
-			<TaskItemView CurrentProject="@CurrentProject" CurrentTask="@task" OnDeleted="HandleChildDeleted" ></TaskItemView>
+			<TaskItemView Class="@(((CurrentTaskItems.IndexOf(task)+1) % 2 == 0) ? "even" : "odd")" CurrentProject="@CurrentProject" CurrentTask="@task" OnDeleted="HandleChildDeleted" ></TaskItemView>
 			
 		}
 </MudGrid>

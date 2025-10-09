@@ -13,9 +13,11 @@ public class TaskItem
 	[Required]
 	public Project Project { get; set; }
 	[NotMapped]
-	public bool IsTimerRunning { get; set; }	
-	public TimeSpan ElapsedTime { get; set; }	
+	public bool IsTimerRunning { get; set; }
+	public TimeSpan ElapsedTime { get; set; }
 	public List<TraceItem> TraceItems { get; set; } = new List<TraceItem>();
+	
+	public string TaskExternalCode { get; set; }
 
 }
 

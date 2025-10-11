@@ -1,17 +1,25 @@
 
     <MudGrid Class="@Class">
-        @foreach (var traccia in Tracce)
+        @foreach (TraceItem traccia in Tracce)
         {
-            <MudItem xs="6">               
+            <MudItem Class="@(((Tracce.IndexOf(traccia)+1) % 2 == 0) ? "even" : "odd")" xs="6">               
                 <MudText>@traccia.CurrentTask.Title</MudText>
             </MudItem>
-            <MudItem xs="6">               
+            <MudItem Class="@(((Tracce.IndexOf(traccia)+1) % 2 == 0) ? "even" : "odd")" xs="6">               
                 <MudText>@traccia.ElapsedTime</MudText>
             </MudItem>
 
         }
     </MudGrid>
+<style>
+	.odd{
+background-color: var(--mud-palette-primary-hover); 
+	}
 
+	.even{
+
+	}
+</style>
 
 @code {
     [Parameter]

@@ -14,6 +14,27 @@
 		div.mud-input-slot.mud-input-root-outlined {
 			padding: 7.5px 7.5px;
 		}
+		.mud-striped-disabled {
+  background: repeating-linear-gradient(
+    45deg,                /* inclinazione delle righe */
+    rgba(0,0,0,0.05),     /* colore riga 1 */
+    rgba(0,0,0,0.05) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  opacity: 0.6;
+  pointer-events: none;
+  cursor: not-allowed;
+  border-radius: inherit; /* mantiene angoli tondeggianti */
+}
+
+.mud-input-label-outlined {
+    transform: translate(14px, 8px) scale(1);
+    max-width: calc(100% - 14px);
+    pointer-events: none;
+    background-color: rgba(0, 0, 0, 0);
+    padding: 0px 5px !important;
+}
 	</style>
 	<MudAppBar Elevation="1" Dense="true">
 		<MudMenu @ref="Menu" Dense Variant="Variant.Text" Size="Size.Medium" Color="Color.Inherit"

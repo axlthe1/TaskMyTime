@@ -2,7 +2,7 @@
 @using System.Globalization
 @using TaskMyTime.Interfaces
 
-<MudPaper Class="pa-4 calendar-container">
+<MudPaper Class="pa-4 ">
     <MudGrid>
         <MudItem xs="4">
             <MudSelect T="int" Label="Mese" @bind-Value="SelectedMonth" Dense="true">
@@ -43,17 +43,32 @@
         </MudItem>
     </MudGrid>
 
-    <div class="calendar-scroll-area">
+    <div class="calendar-container">
         <table class="mud-table-root calendar-table">
             <thead>
                 <tr>
-                    <th>Lunedì</th>
-                    <th>Martedì</th>
-                    <th>Mercoledì</th>
-                    <th>Giovedì</th>
-                    <th>Venerdì</th>
-                    <th>Sabato</th>
-                    <th>Domenica</th>
+                    @if (SelectedWeek > 0 && SelectedWeek <= _calendarMatrix.Count)
+                {
+                    var week = _calendarMatrix[SelectedWeek - 1];
+                    
+                    @for (int i = 0 ; i < 3 ;i++)                      
+                    {
+                        var day = week[i];
+                        @if (day.HasValue)
+                        {
+                                        <th>@_days[i] @day.Value.Day</th>
+                        }
+                        else{                           
+                            
+                           var precedentWeek = GetBoundaryWeek(week);
+                            var dayOfWeekIndex = i == 6 ? 0: i+1;
+                                day = precedentWeek.First(p=> p.DayOfWeek == (DayOfWeek)dayOfWeekIndex);
+                                <th class="mud-striped-disabled">@_days[i] @day.Value.Day</th>
+                        }
+                        
+                        
+                    }
+                }               
                 </tr>
             </thead>
             <tbody>
@@ -61,19 +76,75 @@
                 {
                     var week = _calendarMatrix[SelectedWeek - 1];
                     <tr>
-                        @foreach (var day in week)
+                        @for (int i = 0 ; i < 3 ;i++)
                         {
+                            var day = week[i];
                             <td class="calendar-cell" Style="width:14.3%">
                                 @if (day.HasValue)
                                 {
-                                    <MudCard Class="calendar-card" Style=" display: flex; flex-direction: column;">
-                                        <MudCardHeader>
-                                            <MudText Typo="Typo.h6">@day.Value.Day</MudText>
-                                        </MudCardHeader>
+                                    <MudCard Class="calendar-card" Style=" display: flex; flex-direction: column;">                                       
                                         <MudCardContent  Style="overflow-y: auto; flex:auto;  height:100px" >
                                             <TraceManager  Tracce="@(GetDayTrace(day.Value.Day))" />
                                         </MudCardContent>
                                     </MudCard>
+                                }
+                                else{
+                                    <MudCard Class="calendar-card mud-striped-disabled" Style=" display: flex; flex-direction: column;"></MudCard>
+                                }
+                                
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+           <table class="mud-table-root calendar-table">
+            <thead>
+                <tr>
+                @if (SelectedWeek > 0 && SelectedWeek <= _calendarMatrix.Count)
+                {
+                    var week = _calendarMatrix[SelectedWeek - 1];
+                    
+                    @for (int i = 3 ; i < 7 ;i++)                      
+                    {
+                        var day = week[i];
+                        @if (day.HasValue)
+                        {
+                                        <th>@_days[i] @day.Value.Day</th>
+                        }
+                        else{                           
+                            
+                           var precedentWeek = GetBoundaryWeek(week);
+                            var dayOfWeekIndex = i == 6 ? 0: i+1;
+                                day = precedentWeek.First(p=> p.DayOfWeek == (DayOfWeek)dayOfWeekIndex);
+                                <th class="mud-striped-disabled">@_days[i] @day.Value.Day</th>
+                        }
+                        
+                        
+                    }
+                }
+                </tr>
+            </thead>
+            <tbody>
+                @if (SelectedWeek > 0 && SelectedWeek <= _calendarMatrix.Count)
+                {
+                    var week = _calendarMatrix[SelectedWeek - 1];
+                    <tr>
+                        @for (int i = 3 ; i < 7 ;i++)                      
+                        {
+                            var day = week[i];
+
+                            <td class="calendar-cell" Style="width:14.3%">
+                                @if (day.HasValue)
+                                {
+                                    <MudCard Class="calendar-card" Style=" display: flex; flex-direction: column;">
+                                       <MudCardContent  Style="overflow-y: auto; flex:auto;  height:100px" >
+                                            <TraceManager  Tracce="@(GetDayTrace(day.Value.Day))" />
+                                        </MudCardContent>
+                                    </MudCard>
+                                }
+                                else{
+                                    <MudCard Class="calendar-card mud-striped-disabled" Style=" display: flex; flex-direction: column;"></MudCard>
                                 }
                             </td>
                         }
@@ -82,6 +153,7 @@
             </tbody>
         </table>
     </div>
+
 </MudPaper>
 
 <style>
@@ -89,7 +161,7 @@
     .calendar-container {
         display: flex;
         flex-direction: column;
-        height: calc(100vh - 70px); /* tutto lo schermo */
+        height: calc(90vh - 70px); /* tutto lo schermo */
         overflow: hidden;
     }
 
@@ -105,7 +177,7 @@
         width: 100%;
         min-width: 900px; /* per evitare compressione estrema */
         border-collapse: collapse;
-        height:90%;
+        height:50%;
     }
 
     .calendar-table th {
@@ -168,8 +240,20 @@
         set => _selectedWeek = value;
     }
 
+    private List<string> _days = new List<string>();
+
     protected override void OnInitialized()
     {
+
+_days.Add("Lunedì");
+_days.Add("Martedì");
+_days.Add("Mercoledì");
+_days.Add("Giovedì");
+_days.Add("Venerdì");
+_days.Add("Sabato");
+_days.Add("Domenica");
+
+
         base.OnInitialized();
 
         if (ListOfYears.Count == 0)
@@ -221,5 +305,43 @@
         }
 
         _selectedWeek = 1;
+    }
+
+    public List<DateTime> GetBoundaryWeek(List<DateTime?> week){
+                List<DateTime> precedentWeek = null;
+                
+                 if(_calendarMatrix.IndexOf(week) == 0)
+                            {
+                                var precedentMonth =new DateTime(SelectedYear,SelectedMonth,1);
+                                precedentMonth = precedentMonth.AddDays(-1);     
+                                var maxDays = DateTime.DaysInMonth(precedentMonth.Year,precedentMonth.Month);
+                                precedentWeek = 
+                                [
+                                new DateTime(precedentMonth.Year,precedentMonth.Month,maxDays -6),
+                                new DateTime(precedentMonth.Year,precedentMonth.Month,maxDays -5),
+                                new DateTime(precedentMonth.Year,precedentMonth.Month,maxDays -4),
+                                new DateTime(precedentMonth.Year,precedentMonth.Month,maxDays -3),
+                                new DateTime(precedentMonth.Year,precedentMonth.Month,maxDays -2),
+                                new DateTime(precedentMonth.Year,precedentMonth.Month,maxDays -1),
+                                new DateTime(precedentMonth.Year,precedentMonth.Month,maxDays)];
+                                
+                            } 
+                            else{
+                                
+                                var maxDays = DateTime.DaysInMonth(SelectedYear,SelectedMonth);                                
+                                var precedentMonth =new DateTime(SelectedYear,SelectedMonth,maxDays);
+                                precedentMonth = precedentMonth.AddDays(1);     
+                                
+                                precedentWeek = 
+                                [
+                                new DateTime(precedentMonth.Year,precedentMonth.Month,7),
+                                new DateTime(precedentMonth.Year,precedentMonth.Month,6),
+                                new DateTime(precedentMonth.Year,precedentMonth.Month,5),
+                                new DateTime(precedentMonth.Year,precedentMonth.Month,4),
+                                new DateTime(precedentMonth.Year,precedentMonth.Month,3),
+                                new DateTime(precedentMonth.Year,precedentMonth.Month,2),
+                                new DateTime(precedentMonth.Year,precedentMonth.Month,1)];
+                            }
+                            return precedentWeek;
     }
 }

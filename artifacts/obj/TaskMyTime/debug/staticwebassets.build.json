@@ -1,1 +1,1150 @@
-{"Version":1,"Hash":"qiomN6NeVMhYR4eKnFMikGg/Q0oMcNLdB4jFbBlBzZU=","Source":"TaskMyTime","BasePath":"_content/TaskMyTime","Mode":"Default","ManifestType":"Build","ReferencedProjectsConfiguration":[],"DiscoveryPatterns":[{"Name":"TaskMyTime\\wwwroot","Source":"TaskMyTime","ContentRoot":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\","BasePath":"_content/TaskMyTime","Pattern":"**"}],"Assets":[{"Identity":"C:\\Users\\a.giudici\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.css","SourceId":"MudBlazor","SourceType":"Package","ContentRoot":"C:\\Users\\a.giudici\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\","BasePath":"_content/MudBlazor","RelativePath":"MudBlazor.min.css","AssetKind":"All","AssetMode":"All","AssetRole":"Primary","AssetMergeBehavior":"","AssetMergeSource":"","RelatedAsset":"","AssetTraitName":"","AssetTraitValue":"","Fingerprint":"hmu6kx9mgf","Integrity":"d1ee8m8CKXHLkW0DDwn00o/ghDNhscMVl/ei7IzThfU=","CopyToOutputDirectory":"Never","CopyToPublishDirectory":"PreserveNewest","OriginalItemSpec":"C:\\Users\\a.giudici\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.css","FileLength":595896,"LastWriteTime":"2025-02-23T18:04:24+00:00"},{"Identity":"C:\\Users\\a.giudici\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.js","SourceId":"MudBlazor","SourceType":"Package","ContentRoot":"C:\\Users\\a.giudici\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\","BasePath":"_content/MudBlazor","RelativePath":"MudBlazor.min.js","AssetKind":"All","AssetMode":"All","AssetRole":"Primary","AssetMergeBehavior":"","AssetMergeSource":"","RelatedAsset":"","AssetTraitName":"","AssetTraitValue":"","Fingerprint":"tspksaymx7","Integrity":"Y5zCtrV6/XngfIAwnKZESn//G3w6zwlrDewTKl6fojQ=","CopyToOutputDirectory":"Never","CopyToPublishDirectory":"PreserveNewest","OriginalItemSpec":"C:\\Users\\a.giudici\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.js","FileLength":55250,"LastWriteTime":"2025-02-23T18:04:24+00:00"},{"Identity":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\0wz98yz2xy-tspksaymx7.gz","SourceId":"MudBlazor","SourceType":"Package","ContentRoot":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\","BasePath":"_content/MudBlazor","RelativePath":"MudBlazor.min.js.gz","AssetKind":"All","AssetMode":"All","AssetRole":"Alternative","AssetMergeBehavior":"","AssetMergeSource":"","RelatedAsset":"C:\\Users\\a.giudici\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.js","AssetTraitName":"Content-Encoding","AssetTraitValue":"gzip","Fingerprint":"38oyroe53l","Integrity":"IyoNhl6MrV1B9MHmk4EvsQwuZhryw5pfXcNgx/nICrc=","CopyToOutputDirectory":"Never","CopyToPublishDirectory":"PreserveNewest","OriginalItemSpec":"C:\\Users\\a.giudici\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.js","FileLength":11710,"LastWriteTime":"2025-07-28T16:16:15+00:00"},{"Identity":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\7yyhph8uc8-3r8b2a0bt1.gz","SourceId":"TaskMyTime","SourceType":"Discovered","ContentRoot":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\","BasePath":"_content/TaskMyTime","RelativePath":"css/app#[.{fingerprint=3r8b2a0bt1}]?.css.gz","AssetKind":"All","AssetMode":"All","AssetRole":"Alternative","AssetMergeBehavior":"","AssetMergeSource":"","RelatedAsset":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\css\\app.css","AssetTraitName":"Content-Encoding","AssetTraitValue":"gzip","Fingerprint":"mopwewz8o6","Integrity":"Bsgj5ykAf7hx+VhzL3WM3gHt5/MukjKwnsB/+LQzzno=","CopyToOutputDirectory":"PreserveNewest","CopyToPublishDirectory":"PreserveNewest","OriginalItemSpec":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\css\\app.css","FileLength":23,"LastWriteTime":"2025-07-28T16:16:15+00:00"},{"Identity":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\g3jt9grigq-0rki24j5hg.gz","SourceId":"TaskMyTime","SourceType":"Discovered","ContentRoot":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\","BasePath":"_content/TaskMyTime","RelativePath":"index#[.{fingerprint=0rki24j5hg}]?.html.gz","AssetKind":"All","AssetMode":"All","AssetRole":"Alternative","AssetMergeBehavior":"","AssetMergeSource":"","RelatedAsset":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\index.html","AssetTraitName":"Content-Encoding","AssetTraitValue":"gzip","Fingerprint":"0mep7urtau","Integrity":"OKX6x8EUcIo3LstkSPG0is20n/u8rR/OZa32qcHo88w=","CopyToOutputDirectory":"PreserveNewest","CopyToPublishDirectory":"PreserveNewest","OriginalItemSpec":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\index.html","FileLength":456,"LastWriteTime":"2025-07-28T16:16:15+00:00"},{"Identity":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\tzxjg6is5z-hmu6kx9mgf.gz","SourceId":"MudBlazor","SourceType":"Package","ContentRoot":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\","BasePath":"_content/MudBlazor","RelativePath":"MudBlazor.min.css.gz","AssetKind":"All","AssetMode":"All","AssetRole":"Alternative","AssetMergeBehavior":"","AssetMergeSource":"","RelatedAsset":"C:\\Users\\a.giudici\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.css","AssetTraitName":"Content-Encoding","AssetTraitValue":"gzip","Fingerprint":"ckxk5mvy4m","Integrity":"FGzj5N96agzRrpcAEzEpc1eJaogdOMgTMenRMgFkfUA=","CopyToOutputDirectory":"Never","CopyToPublishDirectory":"PreserveNewest","OriginalItemSpec":"C:\\Users\\a.giudici\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.css","FileLength":64530,"LastWriteTime":"2025-07-28T16:16:15+00:00"},{"Identity":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\xzy10bujxp-8bwpo665u2.gz","SourceId":"TaskMyTime","SourceType":"Discovered","ContentRoot":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\","BasePath":"_content/TaskMyTime","RelativePath":"img/tmt#[.{fingerprint=8bwpo665u2}]?.svg.gz","AssetKind":"All","AssetMode":"All","AssetRole":"Alternative","AssetMergeBehavior":"","AssetMergeSource":"","RelatedAsset":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\img\\tmt.svg","AssetTraitName":"Content-Encoding","AssetTraitValue":"gzip","Fingerprint":"virnmfy40e","Integrity":"F31FZ34TLYQBwxa5UTwBAW8XURR7y0N6UasBK00oKQA=","CopyToOutputDirectory":"PreserveNewest","CopyToPublishDirectory":"PreserveNewest","OriginalItemSpec":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\img\\tmt.svg","FileLength":1584,"LastWriteTime":"2025-08-05T07:36:40+00:00"},{"Identity":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\css\\app.css","SourceId":"TaskMyTime","SourceType":"Discovered","ContentRoot":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\","BasePath":"_content/TaskMyTime","RelativePath":"css/app#[.{fingerprint}]?.css","AssetKind":"All","AssetMode":"All","AssetRole":"Primary","AssetMergeBehavior":"","AssetMergeSource":"","RelatedAsset":"","AssetTraitName":"","AssetTraitValue":"","Fingerprint":"3r8b2a0bt1","Integrity":"8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U=","CopyToOutputDirectory":"PreserveNewest","CopyToPublishDirectory":"PreserveNewest","OriginalItemSpec":"wwwroot\\css\\app.css","FileLength":3,"LastWriteTime":"2025-07-28T15:08:12+00:00"},{"Identity":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\img\\tmt.svg","SourceId":"TaskMyTime","SourceType":"Discovered","ContentRoot":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\","BasePath":"_content/TaskMyTime","RelativePath":"img/tmt#[.{fingerprint}]?.svg","AssetKind":"All","AssetMode":"All","AssetRole":"Primary","AssetMergeBehavior":"","AssetMergeSource":"","RelatedAsset":"","AssetTraitName":"","AssetTraitValue":"","Fingerprint":"8bwpo665u2","Integrity":"LAC/FhpCcQzjk4JN7vMyKZBtH8vzfZ3Koy8nss8mEKY=","CopyToOutputDirectory":"PreserveNewest","CopyToPublishDirectory":"PreserveNewest","OriginalItemSpec":"wwwroot\\img\\tmt.svg","FileLength":4425,"LastWriteTime":"2025-08-05T07:36:23+00:00"},{"Identity":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\index.html","SourceId":"TaskMyTime","SourceType":"Discovered","ContentRoot":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\","BasePath":"_content/TaskMyTime","RelativePath":"index#[.{fingerprint}]?.html","AssetKind":"All","AssetMode":"All","AssetRole":"Primary","AssetMergeBehavior":"","AssetMergeSource":"","RelatedAsset":"","AssetTraitName":"","AssetTraitValue":"","Fingerprint":"0rki24j5hg","Integrity":"dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k=","CopyToOutputDirectory":"PreserveNewest","CopyToPublishDirectory":"PreserveNewest","OriginalItemSpec":"wwwroot\\index.html","FileLength":861,"LastWriteTime":"2025-07-28T15:08:12+00:00"}],"Endpoints":[{"Route":"_content/MudBlazor/MudBlazor.min.css","AssetFile":"C:\\Users\\a.giudici\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.css","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"595896"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\"d1ee8m8CKXHLkW0DDwn00o/ghDNhscMVl/ei7IzThfU=\""},{"Name":"Last-Modified","Value":"Sun, 23 Feb 2025 18:04:24 GMT"}],"EndpointProperties":[{"Name":"integrity","Value":"sha256-d1ee8m8CKXHLkW0DDwn00o/ghDNhscMVl/ei7IzThfU="}]},{"Route":"_content/MudBlazor/MudBlazor.min.css","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\tzxjg6is5z-hmu6kx9mgf.gz","Selectors":[{"Name":"Content-Encoding","Value":"gzip","Quality":"0.000015496428"}],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"64530"},{"Name":"ETag","Value":"\"FGzj5N96agzRrpcAEzEpc1eJaogdOMgTMenRMgFkfUA=\""},{"Name":"Last-Modified","Value":"Mon, 28 Jul 2025 16:16:15 GMT"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Encoding","Value":"gzip"},{"Name":"Vary","Value":"Content-Encoding"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"W/\"d1ee8m8CKXHLkW0DDwn00o/ghDNhscMVl/ei7IzThfU=\""}],"EndpointProperties":[{"Name":"integrity","Value":"sha256-d1ee8m8CKXHLkW0DDwn00o/ghDNhscMVl/ei7IzThfU="}]},{"Route":"_content/MudBlazor/MudBlazor.min.css.gz","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\tzxjg6is5z-hmu6kx9mgf.gz","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"64530"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\"FGzj5N96agzRrpcAEzEpc1eJaogdOMgTMenRMgFkfUA=\""},{"Name":"Last-Modified","Value":"Mon, 28 Jul 2025 16:16:15 GMT"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Encoding","Value":"gzip"},{"Name":"Vary","Value":"Content-Encoding"}],"EndpointProperties":[{"Name":"integrity","Value":"sha256-FGzj5N96agzRrpcAEzEpc1eJaogdOMgTMenRMgFkfUA="}]},{"Route":"_content/MudBlazor/MudBlazor.min.hmu6kx9mgf.css","AssetFile":"C:\\Users\\a.giudici\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.css","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"595896"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\"d1ee8m8CKXHLkW0DDwn00o/ghDNhscMVl/ei7IzThfU=\""},{"Name":"Last-Modified","Value":"Sun, 23 Feb 2025 18:04:24 GMT"}],"EndpointProperties":[{"Name":"fingerprint","Value":"hmu6kx9mgf"},{"Name":"integrity","Value":"sha256-d1ee8m8CKXHLkW0DDwn00o/ghDNhscMVl/ei7IzThfU="},{"Name":"label","Value":"_content/MudBlazor/MudBlazor.min.css"}]},{"Route":"_content/MudBlazor/MudBlazor.min.js","AssetFile":"C:\\Users\\a.giudici\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.js","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"55250"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\"Y5zCtrV6/XngfIAwnKZESn//G3w6zwlrDewTKl6fojQ=\""},{"Name":"Last-Modified","Value":"Sun, 23 Feb 2025 18:04:24 GMT"}],"EndpointProperties":[{"Name":"integrity","Value":"sha256-Y5zCtrV6/XngfIAwnKZESn//G3w6zwlrDewTKl6fojQ="}]},{"Route":"_content/MudBlazor/MudBlazor.min.js","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\0wz98yz2xy-tspksaymx7.gz","Selectors":[{"Name":"Content-Encoding","Value":"gzip","Quality":"0.000085389804"}],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"11710"},{"Name":"ETag","Value":"\"IyoNhl6MrV1B9MHmk4EvsQwuZhryw5pfXcNgx/nICrc=\""},{"Name":"Last-Modified","Value":"Mon, 28 Jul 2025 16:16:15 GMT"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Encoding","Value":"gzip"},{"Name":"Vary","Value":"Content-Encoding"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"W/\"Y5zCtrV6/XngfIAwnKZESn//G3w6zwlrDewTKl6fojQ=\""}],"EndpointProperties":[{"Name":"integrity","Value":"sha256-Y5zCtrV6/XngfIAwnKZESn//G3w6zwlrDewTKl6fojQ="}]},{"Route":"_content/MudBlazor/MudBlazor.min.js.gz","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\0wz98yz2xy-tspksaymx7.gz","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"11710"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\"IyoNhl6MrV1B9MHmk4EvsQwuZhryw5pfXcNgx/nICrc=\""},{"Name":"Last-Modified","Value":"Mon, 28 Jul 2025 16:16:15 GMT"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Encoding","Value":"gzip"},{"Name":"Vary","Value":"Content-Encoding"}],"EndpointProperties":[{"Name":"integrity","Value":"sha256-IyoNhl6MrV1B9MHmk4EvsQwuZhryw5pfXcNgx/nICrc="}]},{"Route":"_content/MudBlazor/MudBlazor.min.tspksaymx7.js","AssetFile":"C:\\Users\\a.giudici\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.js","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"55250"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\"Y5zCtrV6/XngfIAwnKZESn//G3w6zwlrDewTKl6fojQ=\""},{"Name":"Last-Modified","Value":"Sun, 23 Feb 2025 18:04:24 GMT"}],"EndpointProperties":[{"Name":"fingerprint","Value":"tspksaymx7"},{"Name":"integrity","Value":"sha256-Y5zCtrV6/XngfIAwnKZESn//G3w6zwlrDewTKl6fojQ="},{"Name":"label","Value":"_content/MudBlazor/MudBlazor.min.js"}]},{"Route":"css/app.3r8b2a0bt1.css","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\7yyhph8uc8-3r8b2a0bt1.gz","Selectors":[{"Name":"Content-Encoding","Value":"gzip","Quality":"0.041666666667"}],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"23"},{"Name":"ETag","Value":"\"Bsgj5ykAf7hx+VhzL3WM3gHt5/MukjKwnsB/+LQzzno=\""},{"Name":"Last-Modified","Value":"Mon, 28 Jul 2025 16:16:15 GMT"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Encoding","Value":"gzip"},{"Name":"Vary","Value":"Content-Encoding"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"W/\"8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U=\""}],"EndpointProperties":[{"Name":"fingerprint","Value":"3r8b2a0bt1"},{"Name":"label","Value":"css/app.css"},{"Name":"integrity","Value":"sha256-8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U="}]},{"Route":"css/app.3r8b2a0bt1.css","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\css\\app.css","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"3"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\"8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U=\""},{"Name":"Last-Modified","Value":"Mon, 28 Jul 2025 15:08:12 GMT"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"}],"EndpointProperties":[{"Name":"fingerprint","Value":"3r8b2a0bt1"},{"Name":"label","Value":"css/app.css"},{"Name":"integrity","Value":"sha256-8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U="}]},{"Route":"css/app.3r8b2a0bt1.css.gz","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\7yyhph8uc8-3r8b2a0bt1.gz","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"23"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\"Bsgj5ykAf7hx+VhzL3WM3gHt5/MukjKwnsB/+LQzzno=\""},{"Name":"Last-Modified","Value":"Mon, 28 Jul 2025 16:16:15 GMT"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Encoding","Value":"gzip"},{"Name":"Vary","Value":"Content-Encoding"}],"EndpointProperties":[{"Name":"fingerprint","Value":"3r8b2a0bt1"},{"Name":"label","Value":"css/app.css.gz"},{"Name":"integrity","Value":"sha256-Bsgj5ykAf7hx+VhzL3WM3gHt5/MukjKwnsB/+LQzzno="}]},{"Route":"css/app.css","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\7yyhph8uc8-3r8b2a0bt1.gz","Selectors":[{"Name":"Content-Encoding","Value":"gzip","Quality":"0.041666666667"}],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"23"},{"Name":"ETag","Value":"\"Bsgj5ykAf7hx+VhzL3WM3gHt5/MukjKwnsB/+LQzzno=\""},{"Name":"Last-Modified","Value":"Mon, 28 Jul 2025 16:16:15 GMT"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Encoding","Value":"gzip"},{"Name":"Vary","Value":"Content-Encoding"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"W/\"8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U=\""}],"EndpointProperties":[{"Name":"integrity","Value":"sha256-8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U="}]},{"Route":"css/app.css","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\css\\app.css","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"3"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\"8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U=\""},{"Name":"Last-Modified","Value":"Mon, 28 Jul 2025 15:08:12 GMT"},{"Name":"Cache-Control","Value":"no-cache"}],"EndpointProperties":[{"Name":"integrity","Value":"sha256-8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U="}]},{"Route":"css/app.css.gz","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\7yyhph8uc8-3r8b2a0bt1.gz","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"23"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\"Bsgj5ykAf7hx+VhzL3WM3gHt5/MukjKwnsB/+LQzzno=\""},{"Name":"Last-Modified","Value":"Mon, 28 Jul 2025 16:16:15 GMT"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Encoding","Value":"gzip"},{"Name":"Vary","Value":"Content-Encoding"}],"EndpointProperties":[{"Name":"integrity","Value":"sha256-Bsgj5ykAf7hx+VhzL3WM3gHt5/MukjKwnsB/+LQzzno="}]},{"Route":"img/tmt.8bwpo665u2.svg","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\xzy10bujxp-8bwpo665u2.gz","Selectors":[{"Name":"Content-Encoding","Value":"gzip","Quality":"0.000630914826"}],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"1584"},{"Name":"ETag","Value":"\"F31FZ34TLYQBwxa5UTwBAW8XURR7y0N6UasBK00oKQA=\""},{"Name":"Last-Modified","Value":"Tue, 05 Aug 2025 07:36:40 GMT"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Encoding","Value":"gzip"},{"Name":"Vary","Value":"Content-Encoding"},{"Name":"Content-Type","Value":"image/svg+xml"},{"Name":"ETag","Value":"W/\"LAC/FhpCcQzjk4JN7vMyKZBtH8vzfZ3Koy8nss8mEKY=\""}],"EndpointProperties":[{"Name":"fingerprint","Value":"8bwpo665u2"},{"Name":"label","Value":"img/tmt.svg"},{"Name":"integrity","Value":"sha256-LAC/FhpCcQzjk4JN7vMyKZBtH8vzfZ3Koy8nss8mEKY="}]},{"Route":"img/tmt.8bwpo665u2.svg","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\img\\tmt.svg","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"4425"},{"Name":"Content-Type","Value":"image/svg+xml"},{"Name":"ETag","Value":"\"LAC/FhpCcQzjk4JN7vMyKZBtH8vzfZ3Koy8nss8mEKY=\""},{"Name":"Last-Modified","Value":"Tue, 05 Aug 2025 07:36:23 GMT"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"}],"EndpointProperties":[{"Name":"fingerprint","Value":"8bwpo665u2"},{"Name":"label","Value":"img/tmt.svg"},{"Name":"integrity","Value":"sha256-LAC/FhpCcQzjk4JN7vMyKZBtH8vzfZ3Koy8nss8mEKY="}]},{"Route":"img/tmt.8bwpo665u2.svg.gz","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\xzy10bujxp-8bwpo665u2.gz","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"1584"},{"Name":"Content-Type","Value":"image/svg+xml"},{"Name":"ETag","Value":"\"F31FZ34TLYQBwxa5UTwBAW8XURR7y0N6UasBK00oKQA=\""},{"Name":"Last-Modified","Value":"Tue, 05 Aug 2025 07:36:40 GMT"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Encoding","Value":"gzip"},{"Name":"Vary","Value":"Content-Encoding"}],"EndpointProperties":[{"Name":"fingerprint","Value":"8bwpo665u2"},{"Name":"label","Value":"img/tmt.svg.gz"},{"Name":"integrity","Value":"sha256-F31FZ34TLYQBwxa5UTwBAW8XURR7y0N6UasBK00oKQA="}]},{"Route":"img/tmt.svg","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\xzy10bujxp-8bwpo665u2.gz","Selectors":[{"Name":"Content-Encoding","Value":"gzip","Quality":"0.000630914826"}],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"1584"},{"Name":"ETag","Value":"\"F31FZ34TLYQBwxa5UTwBAW8XURR7y0N6UasBK00oKQA=\""},{"Name":"Last-Modified","Value":"Tue, 05 Aug 2025 07:36:40 GMT"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Encoding","Value":"gzip"},{"Name":"Vary","Value":"Content-Encoding"},{"Name":"Content-Type","Value":"image/svg+xml"},{"Name":"ETag","Value":"W/\"LAC/FhpCcQzjk4JN7vMyKZBtH8vzfZ3Koy8nss8mEKY=\""}],"EndpointProperties":[{"Name":"integrity","Value":"sha256-LAC/FhpCcQzjk4JN7vMyKZBtH8vzfZ3Koy8nss8mEKY="}]},{"Route":"img/tmt.svg","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\img\\tmt.svg","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"4425"},{"Name":"Content-Type","Value":"image/svg+xml"},{"Name":"ETag","Value":"\"LAC/FhpCcQzjk4JN7vMyKZBtH8vzfZ3Koy8nss8mEKY=\""},{"Name":"Last-Modified","Value":"Tue, 05 Aug 2025 07:36:23 GMT"},{"Name":"Cache-Control","Value":"no-cache"}],"EndpointProperties":[{"Name":"integrity","Value":"sha256-LAC/FhpCcQzjk4JN7vMyKZBtH8vzfZ3Koy8nss8mEKY="}]},{"Route":"img/tmt.svg.gz","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\xzy10bujxp-8bwpo665u2.gz","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"1584"},{"Name":"Content-Type","Value":"image/svg+xml"},{"Name":"ETag","Value":"\"F31FZ34TLYQBwxa5UTwBAW8XURR7y0N6UasBK00oKQA=\""},{"Name":"Last-Modified","Value":"Tue, 05 Aug 2025 07:36:40 GMT"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Encoding","Value":"gzip"},{"Name":"Vary","Value":"Content-Encoding"}],"EndpointProperties":[{"Name":"integrity","Value":"sha256-F31FZ34TLYQBwxa5UTwBAW8XURR7y0N6UasBK00oKQA="}]},{"Route":"index.0rki24j5hg.html","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\g3jt9grigq-0rki24j5hg.gz","Selectors":[{"Name":"Content-Encoding","Value":"gzip","Quality":"0.002188183807"}],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"456"},{"Name":"ETag","Value":"\"OKX6x8EUcIo3LstkSPG0is20n/u8rR/OZa32qcHo88w=\""},{"Name":"Last-Modified","Value":"Mon, 28 Jul 2025 16:16:15 GMT"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Encoding","Value":"gzip"},{"Name":"Vary","Value":"Content-Encoding"},{"Name":"Content-Type","Value":"text/html"},{"Name":"ETag","Value":"W/\"dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k=\""}],"EndpointProperties":[{"Name":"fingerprint","Value":"0rki24j5hg"},{"Name":"label","Value":"index.html"},{"Name":"integrity","Value":"sha256-dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k="}]},{"Route":"index.0rki24j5hg.html","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\index.html","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"861"},{"Name":"Content-Type","Value":"text/html"},{"Name":"ETag","Value":"\"dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k=\""},{"Name":"Last-Modified","Value":"Mon, 28 Jul 2025 15:08:12 GMT"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"}],"EndpointProperties":[{"Name":"fingerprint","Value":"0rki24j5hg"},{"Name":"label","Value":"index.html"},{"Name":"integrity","Value":"sha256-dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k="}]},{"Route":"index.0rki24j5hg.html.gz","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\g3jt9grigq-0rki24j5hg.gz","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"456"},{"Name":"Content-Type","Value":"text/html"},{"Name":"ETag","Value":"\"OKX6x8EUcIo3LstkSPG0is20n/u8rR/OZa32qcHo88w=\""},{"Name":"Last-Modified","Value":"Mon, 28 Jul 2025 16:16:15 GMT"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Encoding","Value":"gzip"},{"Name":"Vary","Value":"Content-Encoding"}],"EndpointProperties":[{"Name":"fingerprint","Value":"0rki24j5hg"},{"Name":"label","Value":"index.html.gz"},{"Name":"integrity","Value":"sha256-OKX6x8EUcIo3LstkSPG0is20n/u8rR/OZa32qcHo88w="}]},{"Route":"index.html","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\g3jt9grigq-0rki24j5hg.gz","Selectors":[{"Name":"Content-Encoding","Value":"gzip","Quality":"0.002188183807"}],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"456"},{"Name":"ETag","Value":"\"OKX6x8EUcIo3LstkSPG0is20n/u8rR/OZa32qcHo88w=\""},{"Name":"Last-Modified","Value":"Mon, 28 Jul 2025 16:16:15 GMT"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Encoding","Value":"gzip"},{"Name":"Vary","Value":"Content-Encoding"},{"Name":"Content-Type","Value":"text/html"},{"Name":"ETag","Value":"W/\"dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k=\""}],"EndpointProperties":[{"Name":"integrity","Value":"sha256-dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k="}]},{"Route":"index.html","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\index.html","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"861"},{"Name":"Content-Type","Value":"text/html"},{"Name":"ETag","Value":"\"dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k=\""},{"Name":"Last-Modified","Value":"Mon, 28 Jul 2025 15:08:12 GMT"},{"Name":"Cache-Control","Value":"no-cache"}],"EndpointProperties":[{"Name":"integrity","Value":"sha256-dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k="}]},{"Route":"index.html.gz","AssetFile":"C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\g3jt9grigq-0rki24j5hg.gz","Selectors":[],"ResponseHeaders":[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Content-Length","Value":"456"},{"Name":"Content-Type","Value":"text/html"},{"Name":"ETag","Value":"\"OKX6x8EUcIo3LstkSPG0is20n/u8rR/OZa32qcHo88w=\""},{"Name":"Last-Modified","Value":"Mon, 28 Jul 2025 16:16:15 GMT"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Encoding","Value":"gzip"},{"Name":"Vary","Value":"Content-Encoding"}],"EndpointProperties":[{"Name":"integrity","Value":"sha256-OKX6x8EUcIo3LstkSPG0is20n/u8rR/OZa32qcHo88w="}]}]}
+{
+  "Version": 1,
+  "Hash": "fUCMshfXcH3llasW7IBgu6RUkUjQqVObW8xUIShUoGg=",
+  "Source": "TaskMyTime",
+  "BasePath": "_content/TaskMyTime",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "TaskMyTime\\wwwroot",
+      "Source": "TaskMyTime",
+      "ContentRoot": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\",
+      "BasePath": "_content/TaskMyTime",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\Alessandro\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.css",
+      "SourceId": "MudBlazor",
+      "SourceType": "Package",
+      "ContentRoot": "C:\\Users\\Alessandro\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\",
+      "BasePath": "_content/MudBlazor",
+      "RelativePath": "MudBlazor.min.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "hmu6kx9mgf",
+      "Integrity": "d1ee8m8CKXHLkW0DDwn00o/ghDNhscMVl/ei7IzThfU=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "C:\\Users\\Alessandro\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.css"
+    },
+    {
+      "Identity": "C:\\Users\\Alessandro\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.js",
+      "SourceId": "MudBlazor",
+      "SourceType": "Package",
+      "ContentRoot": "C:\\Users\\Alessandro\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\",
+      "BasePath": "_content/MudBlazor",
+      "RelativePath": "MudBlazor.min.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "tspksaymx7",
+      "Integrity": "Y5zCtrV6/XngfIAwnKZESn//G3w6zwlrDewTKl6fojQ=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "C:\\Users\\Alessandro\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.js"
+    },
+    {
+      "Identity": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\0wz98yz2xy-tspksaymx7.gz",
+      "SourceId": "MudBlazor",
+      "SourceType": "Package",
+      "ContentRoot": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\",
+      "BasePath": "_content/MudBlazor",
+      "RelativePath": "MudBlazor.min.js.gz",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Alternative",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "C:\\Users\\Alessandro\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.js",
+      "AssetTraitName": "Content-Encoding",
+      "AssetTraitValue": "gzip",
+      "Fingerprint": "38oyroe53l",
+      "Integrity": "IyoNhl6MrV1B9MHmk4EvsQwuZhryw5pfXcNgx/nICrc=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "C:\\Users\\Alessandro\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.js"
+    },
+    {
+      "Identity": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\7yyhph8uc8-3r8b2a0bt1.gz",
+      "SourceId": "TaskMyTime",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\",
+      "BasePath": "_content/TaskMyTime",
+      "RelativePath": "css/app#[.{fingerprint=3r8b2a0bt1}]?.css.gz",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Alternative",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\css\\app.css",
+      "AssetTraitName": "Content-Encoding",
+      "AssetTraitValue": "gzip",
+      "Fingerprint": "mopwewz8o6",
+      "Integrity": "Bsgj5ykAf7hx+VhzL3WM3gHt5/MukjKwnsB/+LQzzno=",
+      "CopyToOutputDirectory": "PreserveNewest",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\css\\app.css"
+    },
+    {
+      "Identity": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\g3jt9grigq-0rki24j5hg.gz",
+      "SourceId": "TaskMyTime",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\",
+      "BasePath": "_content/TaskMyTime",
+      "RelativePath": "index#[.{fingerprint=0rki24j5hg}]?.html.gz",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Alternative",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\index.html",
+      "AssetTraitName": "Content-Encoding",
+      "AssetTraitValue": "gzip",
+      "Fingerprint": "0mep7urtau",
+      "Integrity": "OKX6x8EUcIo3LstkSPG0is20n/u8rR/OZa32qcHo88w=",
+      "CopyToOutputDirectory": "PreserveNewest",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\index.html"
+    },
+    {
+      "Identity": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\tzxjg6is5z-hmu6kx9mgf.gz",
+      "SourceId": "MudBlazor",
+      "SourceType": "Package",
+      "ContentRoot": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\",
+      "BasePath": "_content/MudBlazor",
+      "RelativePath": "MudBlazor.min.css.gz",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Alternative",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "C:\\Users\\Alessandro\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.css",
+      "AssetTraitName": "Content-Encoding",
+      "AssetTraitValue": "gzip",
+      "Fingerprint": "ckxk5mvy4m",
+      "Integrity": "FGzj5N96agzRrpcAEzEpc1eJaogdOMgTMenRMgFkfUA=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "C:\\Users\\Alessandro\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.css"
+    },
+    {
+      "Identity": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\css\\app.css",
+      "SourceId": "TaskMyTime",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\",
+      "BasePath": "_content/TaskMyTime",
+      "RelativePath": "css/app#[.{fingerprint}]?.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "3r8b2a0bt1",
+      "Integrity": "8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U=",
+      "CopyToOutputDirectory": "PreserveNewest",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\css\\app.css"
+    },
+    {
+      "Identity": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\index.html",
+      "SourceId": "TaskMyTime",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\",
+      "BasePath": "_content/TaskMyTime",
+      "RelativePath": "index#[.{fingerprint}]?.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "0rki24j5hg",
+      "Integrity": "dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k=",
+      "CopyToOutputDirectory": "PreserveNewest",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\index.html"
+    }
+  ],
+  "Endpoints": [
+    {
+      "Route": "_content/MudBlazor/MudBlazor.min.css",
+      "AssetFile": "C:\\Users\\Alessandro\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "595896"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"d1ee8m8CKXHLkW0DDwn00o/ghDNhscMVl/ei7IzThfU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 23 Feb 2025 18:04:24 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-d1ee8m8CKXHLkW0DDwn00o/ghDNhscMVl/ei7IzThfU="
+        }
+      ]
+    },
+    {
+      "Route": "_content/MudBlazor/MudBlazor.min.css",
+      "AssetFile": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\tzxjg6is5z-hmu6kx9mgf.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000015496428"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "64530"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"FGzj5N96agzRrpcAEzEpc1eJaogdOMgTMenRMgFkfUA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 23 Feb 2025 18:04:24 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"d1ee8m8CKXHLkW0DDwn00o/ghDNhscMVl/ei7IzThfU=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-d1ee8m8CKXHLkW0DDwn00o/ghDNhscMVl/ei7IzThfU="
+        }
+      ]
+    },
+    {
+      "Route": "_content/MudBlazor/MudBlazor.min.css.gz",
+      "AssetFile": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\tzxjg6is5z-hmu6kx9mgf.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "64530"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"FGzj5N96agzRrpcAEzEpc1eJaogdOMgTMenRMgFkfUA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 23 Feb 2025 18:04:24 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-FGzj5N96agzRrpcAEzEpc1eJaogdOMgTMenRMgFkfUA="
+        }
+      ]
+    },
+    {
+      "Route": "_content/MudBlazor/MudBlazor.min.hmu6kx9mgf.css",
+      "AssetFile": "C:\\Users\\Alessandro\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "595896"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"d1ee8m8CKXHLkW0DDwn00o/ghDNhscMVl/ei7IzThfU=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 23 Feb 2025 18:04:24 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "hmu6kx9mgf"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-d1ee8m8CKXHLkW0DDwn00o/ghDNhscMVl/ei7IzThfU="
+        },
+        {
+          "Name": "label",
+          "Value": "_content/MudBlazor/MudBlazor.min.css"
+        }
+      ]
+    },
+    {
+      "Route": "_content/MudBlazor/MudBlazor.min.js",
+      "AssetFile": "C:\\Users\\Alessandro\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "55250"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Y5zCtrV6/XngfIAwnKZESn//G3w6zwlrDewTKl6fojQ=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 23 Feb 2025 18:04:24 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-Y5zCtrV6/XngfIAwnKZESn//G3w6zwlrDewTKl6fojQ="
+        }
+      ]
+    },
+    {
+      "Route": "_content/MudBlazor/MudBlazor.min.js",
+      "AssetFile": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\0wz98yz2xy-tspksaymx7.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000085389804"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "11710"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"IyoNhl6MrV1B9MHmk4EvsQwuZhryw5pfXcNgx/nICrc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 23 Feb 2025 18:04:24 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"Y5zCtrV6/XngfIAwnKZESn//G3w6zwlrDewTKl6fojQ=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-Y5zCtrV6/XngfIAwnKZESn//G3w6zwlrDewTKl6fojQ="
+        }
+      ]
+    },
+    {
+      "Route": "_content/MudBlazor/MudBlazor.min.js.gz",
+      "AssetFile": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\0wz98yz2xy-tspksaymx7.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "11710"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"IyoNhl6MrV1B9MHmk4EvsQwuZhryw5pfXcNgx/nICrc=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 23 Feb 2025 18:04:24 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-IyoNhl6MrV1B9MHmk4EvsQwuZhryw5pfXcNgx/nICrc="
+        }
+      ]
+    },
+    {
+      "Route": "_content/MudBlazor/MudBlazor.min.tspksaymx7.js",
+      "AssetFile": "C:\\Users\\Alessandro\\.nuget\\packages\\mudblazor\\8.3.0\\staticwebassets\\MudBlazor.min.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "55250"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Y5zCtrV6/XngfIAwnKZESn//G3w6zwlrDewTKl6fojQ=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Sun, 23 Feb 2025 18:04:24 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "tspksaymx7"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Y5zCtrV6/XngfIAwnKZESn//G3w6zwlrDewTKl6fojQ="
+        },
+        {
+          "Name": "label",
+          "Value": "_content/MudBlazor/MudBlazor.min.js"
+        }
+      ]
+    },
+    {
+      "Route": "css/app.3r8b2a0bt1.css",
+      "AssetFile": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\7yyhph8uc8-3r8b2a0bt1.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.041666666667"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "23"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Bsgj5ykAf7hx+VhzL3WM3gHt5/MukjKwnsB/+LQzzno=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 25 Mar 2025 22:28:22 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "3r8b2a0bt1"
+        },
+        {
+          "Name": "label",
+          "Value": "css/app.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U="
+        }
+      ]
+    },
+    {
+      "Route": "css/app.3r8b2a0bt1.css",
+      "AssetFile": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\css\\app.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "3"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 25 Mar 2025 22:28:22 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "3r8b2a0bt1"
+        },
+        {
+          "Name": "label",
+          "Value": "css/app.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U="
+        }
+      ]
+    },
+    {
+      "Route": "css/app.3r8b2a0bt1.css.gz",
+      "AssetFile": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\7yyhph8uc8-3r8b2a0bt1.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "23"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Bsgj5ykAf7hx+VhzL3WM3gHt5/MukjKwnsB/+LQzzno=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 25 Mar 2025 22:28:22 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "3r8b2a0bt1"
+        },
+        {
+          "Name": "label",
+          "Value": "css/app.css.gz"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Bsgj5ykAf7hx+VhzL3WM3gHt5/MukjKwnsB/+LQzzno="
+        }
+      ]
+    },
+    {
+      "Route": "css/app.css",
+      "AssetFile": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\7yyhph8uc8-3r8b2a0bt1.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.041666666667"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "23"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Bsgj5ykAf7hx+VhzL3WM3gHt5/MukjKwnsB/+LQzzno=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 25 Mar 2025 22:28:22 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U="
+        }
+      ]
+    },
+    {
+      "Route": "css/app.css",
+      "AssetFile": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\css\\app.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "3"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 25 Mar 2025 22:28:22 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-8ZRc1sGeVrPBx4lD717BgRaQekyh78QKV9SKsdt638U="
+        }
+      ]
+    },
+    {
+      "Route": "css/app.css.gz",
+      "AssetFile": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\7yyhph8uc8-3r8b2a0bt1.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "23"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Bsgj5ykAf7hx+VhzL3WM3gHt5/MukjKwnsB/+LQzzno=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 25 Mar 2025 22:28:22 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-Bsgj5ykAf7hx+VhzL3WM3gHt5/MukjKwnsB/+LQzzno="
+        }
+      ]
+    },
+    {
+      "Route": "index.0rki24j5hg.html",
+      "AssetFile": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\g3jt9grigq-0rki24j5hg.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.002188183807"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "456"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"OKX6x8EUcIo3LstkSPG0is20n/u8rR/OZa32qcHo88w=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 25 Mar 2025 22:28:22 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "0rki24j5hg"
+        },
+        {
+          "Name": "label",
+          "Value": "index.html"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k="
+        }
+      ]
+    },
+    {
+      "Route": "index.0rki24j5hg.html",
+      "AssetFile": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\index.html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "861"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 25 Mar 2025 22:28:22 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "0rki24j5hg"
+        },
+        {
+          "Name": "label",
+          "Value": "index.html"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k="
+        }
+      ]
+    },
+    {
+      "Route": "index.0rki24j5hg.html.gz",
+      "AssetFile": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\g3jt9grigq-0rki24j5hg.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "456"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"OKX6x8EUcIo3LstkSPG0is20n/u8rR/OZa32qcHo88w=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 25 Mar 2025 22:28:22 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "0rki24j5hg"
+        },
+        {
+          "Name": "label",
+          "Value": "index.html.gz"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-OKX6x8EUcIo3LstkSPG0is20n/u8rR/OZa32qcHo88w="
+        }
+      ]
+    },
+    {
+      "Route": "index.html",
+      "AssetFile": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\g3jt9grigq-0rki24j5hg.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.002188183807"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "456"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"OKX6x8EUcIo3LstkSPG0is20n/u8rR/OZa32qcHo88w=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 25 Mar 2025 22:28:22 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k="
+        }
+      ]
+    },
+    {
+      "Route": "index.html",
+      "AssetFile": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\src\\TaskMyTime\\wwwroot\\index.html",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "861"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 25 Mar 2025 22:28:22 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-dISeIOxyatr4t9b3PiOj4FrBXhNZc0w8whd453O4H4k="
+        }
+      ]
+    },
+    {
+      "Route": "index.html.gz",
+      "AssetFile": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\debug\\compressed\\g3jt9grigq-0rki24j5hg.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "456"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/html"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"OKX6x8EUcIo3LstkSPG0is20n/u8rR/OZa32qcHo88w=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 25 Mar 2025 22:28:22 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-OKX6x8EUcIo3LstkSPG0is20n/u8rR/OZa32qcHo88w="
+        }
+      ]
+    }
+  ]
+}

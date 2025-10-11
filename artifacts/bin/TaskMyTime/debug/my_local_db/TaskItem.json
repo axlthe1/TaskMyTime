@@ -1,92 +1,30 @@
 [
   {
     "Id": 1,
-    "Description": "",
-    "ElapsedTime": "00:00:00",
-    "ExternalId": null,
+    "Description": "jklp",
+    "ElapsedTime": "15:41:13.7703082",
     "ProjectId": 1,
-    "TaskExternalCode": null,
-    "Title": "Nuovo Task"
+    "Title": "1"
   },
   {
     "Id": 2,
-    "Description": "",
-    "ElapsedTime": "00:00:00",
-    "ExternalId": null,
+    "Description": "mo ci provo 3",
+    "ElapsedTime": "00:00:43",
     "ProjectId": 1,
-    "TaskExternalCode": null,
-    "Title": "Nuovo Task"
+    "Title": "task da salvare 5"
   },
   {
     "Id": 3,
-    "Description": "",
-    "ElapsedTime": "00:00:00",
-    "ExternalId": null,
+    "Description": "sad",
+    "ElapsedTime": "00:01:06",
     "ProjectId": 1,
-    "TaskExternalCode": null,
     "Title": "Nuovo Task"
   },
   {
     "Id": 4,
     "Description": "",
     "ElapsedTime": "00:00:00",
-    "ExternalId": null,
     "ProjectId": 1,
-    "TaskExternalCode": null,
-    "Title": "Nuovo Task"
-  },
-  {
-    "Id": 5,
-    "Description": "",
-    "ElapsedTime": "00:00:00",
-    "ExternalId": null,
-    "ProjectId": 1,
-    "TaskExternalCode": null,
-    "Title": "Nuovo Task"
-  },
-  {
-    "Id": 6,
-    "Description": "",
-    "ElapsedTime": "00:00:00",
-    "ExternalId": null,
-    "ProjectId": 1,
-    "TaskExternalCode": null,
-    "Title": "Nuovo Task"
-  },
-  {
-    "Id": 7,
-    "Description": "",
-    "ElapsedTime": "00:00:00",
-    "ExternalId": null,
-    "ProjectId": 1,
-    "TaskExternalCode": null,
-    "Title": "Nuovo Task"
-  },
-  {
-    "Id": 8,
-    "Description": "",
-    "ElapsedTime": "00:00:00",
-    "ExternalId": null,
-    "ProjectId": 1,
-    "TaskExternalCode": null,
-    "Title": "Nuovo Task"
-  },
-  {
-    "Id": 9,
-    "Description": "",
-    "ElapsedTime": "00:00:00",
-    "ExternalId": null,
-    "ProjectId": 1,
-    "TaskExternalCode": null,
-    "Title": "Nuovo Task"
-  },
-  {
-    "Id": 10,
-    "Description": "",
-    "ElapsedTime": "00:00:00",
-    "ExternalId": null,
-    "ProjectId": 1,
-    "TaskExternalCode": null,
     "Title": "Nuovo Task"
   }
 ]

@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\TaskMyTime.csproj": {}
+    "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\src\\TaskMyTime\\TaskMyTime.csproj": {}
   },
   "projects": {
-    "C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\TaskMyTime.csproj": {
+    "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\src\\TaskMyTime\\TaskMyTime.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\TaskMyTime.csproj",
+        "projectUniqueName": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\src\\TaskMyTime\\TaskMyTime.csproj",
         "projectName": "TaskMyTime",
-        "projectPath": "C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\src\\TaskMyTime\\TaskMyTime.csproj",
-        "packagesPath": "C:\\Users\\a.giudici\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\a.giudici\\Documents\\TaskMyTyime\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\",
+        "projectPath": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\src\\TaskMyTime\\TaskMyTime.csproj",
+        "packagesPath": "C:\\Users\\Alessandro\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Alessandro\\Documents\\personali\\TaskMyTime\\artifacts\\obj\\TaskMyTime\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\a.giudici\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\Alessandro\\AppData\\Roaming\\NuGet\\NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
@@ -38,7 +38,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "9.0.300"
+        "SdkAnalysisLevel": "9.0.200"
       },
       "frameworks": {
         "net9.0": {
@@ -55,7 +55,7 @@
             "Microsoft.NET.ILLink.Tasks": {
               "suppressParent": "All",
               "target": "Package",
-              "version": "[9.0.7, )",
+              "version": "[9.0.2, )",
               "autoReferenced": true
             },
             "MudBlazor": {
@@ -83,7 +83,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.303/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.200/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

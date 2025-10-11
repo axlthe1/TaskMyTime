@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TaskMyTime")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fb0364802894cd31f9ad70c4fa53414e01cbb4cb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+25d0030ee09d4abc525b243ac1c363647f0e0f53")]
 [assembly: System.Reflection.AssemblyProductAttribute("TaskMyTime")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TaskMyTime")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

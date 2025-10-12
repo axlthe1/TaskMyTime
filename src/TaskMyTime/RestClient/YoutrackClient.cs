@@ -1,10 +1,11 @@
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json;
+using TaskMyTime.Models;
 
 namespace TaskMyTime.RestClient;
 
-public class YouTrackClient
+public class YouTrackClient : IDisposable
 {
     private readonly HttpClient _httpClient;
 
@@ -19,21 +20,21 @@ public class YouTrackClient
     }
 
     // 1. Ottenere i progetti
-    public async Task<List<Project>> GetProjectsAsync()
+    public async Task<List<YouTrackProject>> GetProjectsAsync()
     {
-        var response = await _httpClient.GetAsync("api/admin/projects?fields=id,name,shortName");
+        var response = await _httpClient.GetAsync("api/admin/projects?fields=id,name,shortName,description");
         response.EnsureSuccessStatusCode();
         var json = await response.Content.ReadAsStringAsync();
-        return JsonSerializer.Deserialize<List<Project>>(json);
+        return JsonSerializer.Deserialize<List<YouTrackProject>>(json);
     }
 
     // 2. Ottenere i task assegnati all'utente corrente
-    public async Task<List<Issue>> GetAssignedTasksAsync()
+    public async Task<List<YouTrackIssue>> GetAssignedTasksAsync()
     {
         var response = await _httpClient.GetAsync("api/issues?fields=id,idReadable,summary,project(name)&query=Assignee:me");
         response.EnsureSuccessStatusCode();
         var json = await response.Content.ReadAsStringAsync();
-        return JsonSerializer.Deserialize<List<Issue>>(json);
+        return JsonSerializer.Deserialize<List<YouTrackIssue>>(json);
     }
 
     // 3. Inserire ore nel timesheet (workItem)
@@ -51,21 +52,13 @@ public class YouTrackClient
         var response = await _httpClient.PostAsync($"api/issues/{issueId}/timeTracking/workItems", content);
         response.EnsureSuccessStatusCode();
     }
+
+    public void Dispose()
+    {
+        _httpClient.Dispose();
+    }
 }
 
     // DTOs per deserializzazione JSON
-    public class Project
-    {
-        public string id { get; set; }
-        public string name { get; set; }
-        public string shortName { get; set; }
-    }
-
-    public class Issue
-    {
-        public string id { get; set; }
-        public string idReadable { get; set; }
-        public string summary { get; set; }
-        public Project project { get; set; }
-    }
+    
     

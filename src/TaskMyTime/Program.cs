@@ -22,7 +22,9 @@ public class Program
 		appBuilder.Services.AddTransient<ITaskService, TaskService>();
 		appBuilder.Services.AddTransient<ITraceService, TraceService>();
 		appBuilder.Services.AddTransient<IUserService,UserService>();
+		appBuilder.Services.AddTransient<IExternalService,YouTrackService>();
 		appBuilder.Services.AddDbContext<TaskMyTimeContext>();
+		
 
 		appBuilder.RootComponents.Add<App>("app");
 

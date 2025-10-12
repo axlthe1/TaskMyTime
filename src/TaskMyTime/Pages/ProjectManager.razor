@@ -8,13 +8,22 @@
 		<MudText>Progetti</MudText>
 		<MudSpacer></MudSpacer>
 		<MudButton Size="Size.Small" Variant="Variant.Filled" Color="Color.Secondary" OnClick="@AddProject"
-			Class="mr-2">
+		           Class="mr-2">
 			<MudIcon Icon="@Icons.Material.Rounded.Add"></MudIcon>
 			<MudText>
-			Aggiungi Progetto
+				Aggiungi Progetto
 			</MudText>
 		</MudButton>
-
+		@if (CurrentUser.IsYouTrackEanbled)
+		{
+			<MudButton Size="Size.Small" Variant="Variant.Filled" Color="Color.Secondary" OnClick="@RefreshProject"
+			           Class="mr-2">
+				<MudIcon Icon="@Icons.Material.Rounded.Refresh"></MudIcon>
+				<MudText>
+					Get From Youtrack
+				</MudText>
+			</MudButton>
+		}
 	</MudToolBar>
 	<MudExpansionPanels MultiExpansion=false Dense>
 		@foreach (var project in _projects)
@@ -32,13 +41,26 @@
 @code {
 	int index = 0;
 	private List<bool> expandedStates;
+	
+	public User CurrentUser { get; set; }
 
+	[Inject]
+    private IExternalService _externalService { get; set; }
+	
+	[Inject]
+    private IUserService _userService { get; set; }
 
 	[Inject]
 	private IProjectService _projectService { get; set; }
 
 	[Inject]
 	private ITaskService _taskService { get; set; }
+
+	protected override void OnInitialized()
+	{
+		base.OnInitialized();
+		CurrentUser = _userService.GetCurrentUser();
+	}
 
 	async Task AddProject()
 	{
@@ -61,7 +83,25 @@
 	}
 
 
-
-
+	private async Task RefreshProject()
+	{
+		var externalProjects =  await _externalService.GetProjects();
+		
+		bool stateHasChanged = false;
+		foreach (var externalProject in externalProjects)
+		{
+			if(!_projects.Any(p=> p.ProjectExternalCode == externalProject.ProjectExternalCode))
+			{
+				stateHasChanged = true;
+				await _projectService.AddProject(externalProject);
+			}
+			if (stateHasChanged)
+			{
+				_projects = await _projectService.GetProjects();
+				StateHasChanged();
+			}
+				
+		}
+	}
 
 }

@@ -1,0 +1,133 @@
+@using Markdig
+@using TaskMyTime.Interfaces
+@inject IJSRuntime JS
+
+<MudPaper Class="p-4">
+    <MudStack Direction="row" AlignItems="AlignItems.Center" Spacing="1" Class="mb-2">
+    <MudToolBar>
+        <MudIconButton Icon="@Icons.Material.Filled.FormatBold" OnClick="@(() => InsertWrap("**", "**"))"
+            Title="Grassetto" />
+        <MudIconButton Icon="@Icons.Material.Filled.FormatItalic" OnClick="@(() => InsertWrap("_", "_"))"
+            Title="Corsivo" />
+        <MudIconButton Icon="@Icons.Material.Filled.Link" OnClick="@(() => InsertText("[link](https://)"))"
+            Title="Link" />
+        <MudIconButton Icon="@Icons.Material.Filled.Code" OnClick="@(() => InsertWrap("`", "`"))" Title="Inline code" />
+        <MudIconButton Icon="@Icons.Material.Filled.List" OnClick="@(() => InsertText("- voce"))" Title="Lista" />
+        <MudIconButton Icon="@Icons.Material.Filled.Title" OnClick="@(() => InsertText("## Titolo"))" Title="Titolo" />
+        <MudSpacer />
+        <MudSwitch  @bind-Value="ShowPreview" Color="Color.Primary" Label="Anteprima" />
+    </MudToolBar>
+    </MudStack>
+
+    <MudGrid>
+    
+    <MudItem id="@EditorContainer" class="hidden" xs="12" md="12">
+            <textarea id="@EditorId" class="w-full" >
+            @Value
+            </textarea>
+        </MudItem>
+        <MudItem id="@PreviewContainer" class="" xs="12" md="12">            
+                <MudPaper Class="p-3" Elevation="0">
+                    <div class="CodeMirror cm-s-easymde CodeMirror-wrap @(_isDarkMode?"mud-theme-dark" : "mud-theme-light")">@((MarkupString)RenderedHtml)</div>
+                </MudPaper>
+    
+        </MudItem>
+   
+    </MudGrid>
+    <style>
+    .hidden{
+        display: none;
+    }
+    .shown{
+        display: block;
+    }
+    </style>
+</MudPaper>
+
+@code {
+
+
+
+    [Parameter] public string Value { get; set; } = "";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+
+    [Inject]
+    private IUserService _userService { get; set; }
+
+    private bool _isDarkMode
+    {
+        get
+        {
+            return CurrentUser.IsDarkMode;
+
+        }
+    }
+
+    public User CurrentUser { get; set; }
+    private string EditorId = "editor_" + Guid.NewGuid().ToString("N");
+    private string EditorContainer = "editorC_" + Guid.NewGuid().ToString("N");
+    private string PreviewContainer = "previewC_" + Guid.NewGuid().ToString("N");
+    
+    private bool _showPreview = true;
+    public bool ShowPreview {get{
+
+        return _showPreview;
+    }set{
+        _showPreview = value;
+        if(value == true)
+        {
+            JS.InvokeVoidAsync("taskMyTime.hide",EditorContainer);
+            JS.InvokeVoidAsync("taskMyTime.unhide",PreviewContainer);
+        }
+        else{
+            JS.InvokeVoidAsync("taskMyTime.hide",PreviewContainer);
+            JS.InvokeVoidAsync("taskMyTime.unhide",EditorContainer);
+        }
+    }
+    }
+     private DotNetObjectReference<MudMarkdownEditor>? objRef;
+
+    private string RenderedHtml => Markdown.ToHtml(Value ?? "", new
+    MarkdownPipelineBuilder().UseAdvancedExtensions().Build());
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            objRef = DotNetObjectReference.Create(this);
+            await JS.InvokeVoidAsync("mudMarkdown.init", EditorId, objRef, Value, _isDarkMode);
+            
+        }
+    }
+
+    [JSInvokable]
+    public async Task OnMarkdownChanged(string newValue)
+    {
+        Value = newValue;
+        await ValueChanged.InvokeAsync(Value);
+        StateHasChanged();
+    }
+
+    private async Task InsertText(string text)
+    {
+        var current = await JS.InvokeAsync<string>("mudMarkdown.getValue", EditorId);
+        await JS.InvokeVoidAsync("mudMarkdown.setValue", EditorId, current + "\n" + text);
+    }
+
+    private async Task InsertWrap(string prefix, string suffix)
+    {
+        var current = await JS.InvokeAsync<string>("mudMarkdown.getValue", EditorId);
+        await JS.InvokeVoidAsync("mudMarkdown.setValue", EditorId, current + $"{prefix}testo{suffix}");
+    }
+    protected override void OnInitialized()
+    {
+
+        base.OnInitialized();
+
+        CurrentUser = _userService.GetCurrentUser();
+    }
+
+    public void Hide(bool hidden){
+        
+    }
+}

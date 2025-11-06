@@ -1,0 +1,36 @@
+@using TaskMyTime.Interfaces
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">
+            <MudIcon Icon="@Icons.Material.Filled.Warning" Class="mr-3 mb-n1" />
+            Delete all data?
+        </MudText>          
+    </TitleContent>
+    <DialogContent>
+        Are you sure you want to delete all data?
+    </DialogContent>
+    <DialogActions>
+        <MudButton Color="Color.Error" OnClick="Cancel">Cancel</MudButton>
+        <MudButton Color="Color.Success" OnClick="DeleteAllData">Delete</MudButton>
+    </DialogActions>
+</MudDialog>
+@code {
+    [Inject]
+    IUserService userService { get; set; }
+
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; }
+
+    [Parameter]
+    public User User { get; set; } = new User();
+
+    private void Cancel() => MudDialog.Cancel();
+
+
+
+    private async Task DeleteAllData(MouseEventArgs args)
+    {
+        await userService.ClearMyData();
+        MudDialog.Cancel();
+    }
+}

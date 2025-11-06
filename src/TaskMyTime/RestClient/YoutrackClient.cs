@@ -31,7 +31,7 @@ public class YouTrackClient : IDisposable
     // 2. Ottenere i task assegnati all'utente corrente
     public async Task<List<YouTrackIssue>> GetAssignedTasksAsync()
     {
-        var response = await _httpClient.GetAsync("api/issues?fields=id,idReadable,summary,project(name)&query=Assignee:me");
+        var response = await _httpClient.GetAsync("api/issues?fields=id,idReadable,summary,description,resolved,project(id,name)&query=Assignee:me");
         response.EnsureSuccessStatusCode();
         var json = await response.Content.ReadAsStringAsync();
         return JsonSerializer.Deserialize<List<YouTrackIssue>>(json);

@@ -5,6 +5,7 @@
             <MudIcon Icon="@Icons.Material.Filled.SupervisedUserCircle" Class="mr-3 mb-n1" />
             User Config
         </MudText>
+        <MudButton Color="Color.Error" Variant="Variant.Outlined" OnClick="DeleteAllData" >Delete all data</MudButton>        
     </TitleContent>
     <DialogContent>
     <MudInputLabel>
@@ -41,6 +42,9 @@
 </MudDialog>
 @code {
     [Inject]
+	IDialogService DialogService { get; set; }
+
+    [Inject]
     IUserService userService { get; set; }
 
     [CascadingParameter]
@@ -56,5 +60,10 @@
     {
         userService.SaveCurrentUser(User);
         MudDialog.Close();
+    }
+    private async Task DeleteAllData(MouseEventArgs args)
+    {    
+		var dialog = await DialogService.ShowAsync<DeleteAllDataDialog>("Delete all data?");
+		var result = await dialog.Result;
     }
 }

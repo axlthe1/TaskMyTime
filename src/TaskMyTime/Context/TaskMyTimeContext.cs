@@ -1,4 +1,5 @@
-﻿using kDg.FileBaseContext.Extensions;
+﻿using System.Reflection;
+using kDg.FileBaseContext.Extensions;
 using Microsoft.EntityFrameworkCore;
 using TaskMyTime.Models;
 
@@ -15,20 +16,18 @@ public class TaskMyTimeContext : DbContext
 
 	protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 	{
-#if DEBUG
-		var path = Path.Combine(Directory.GetCurrentDirectory(), "artifacts\\bin\\TaskMyTime\\debug\\my_local_db");
-		if (Directory.Exists(path) && !cleanExecuted)
-		{
-			// Delete the database file if it exists, for debugging purposes
-			// This is not recommended for production use as it will delete all data
-			// and should only be used in a development environment.
-			Directory.Delete(path, true);
-			cleanExecuted = true;
-		}
-#endif
+
 		optionsBuilder.UseFileBaseContextDatabase("my_local_db");
 		base.OnConfiguring(optionsBuilder);
 
 
 	}
+
+	public async Task DeleteMyDataAsync()
+	{
+		TraceItems.RemoveRange(await TraceItems.ToListAsync());
+		Tasks.RemoveRange(await Tasks.ToListAsync());
+		Projects.RemoveRange(await Projects.ToListAsync());
+		await SaveChangesAsync();	
+    }
 }

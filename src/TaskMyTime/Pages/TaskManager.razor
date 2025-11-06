@@ -1,79 +1,133 @@
 ﻿@using System.ComponentModel.DataAnnotations
+@using Microsoft.EntityFrameworkCore.Infrastructure.Internal
 @using TaskMyTime.Interfaces
 @using TaskMyTime.Models
 @using MudBlazor
+@using TaskMyTime.Modal
 
 <style>
-	.mud-grid{
-		margin-left:0px;
-		margin-right:0px;
-		
+	.mud-grid {
+		margin-left: 0px;
+		margin-right: 0px;
+
 		width: auto;
 	}
+
 	.grid-header-like {
-		background-color: var(--mud-palette-primary-hover); /* Colore header tabella */
-		padding:5px;
-	}
-	.taskElement{
+		background-color: var(--mud-palette-primary-hover);
+		/* Colore header tabella */
 		padding: 5px;
 	}
-	.odd{
-background-color: var(--mud-palette-primary-hover); 
+
+	.taskElement {
+		padding: 5px;
 	}
 
-	.even{
-
+	.odd {
+		background-color: var(--mud-palette-primary-hover);
 	}
+
+	.even {}
 </style>
-<MudGrid  Spacing="0" >
-	<MudItem Class="grid-header-like" xs="8" sm="4">
-		 <MudText >Task Title</MudText>
-	</MudItem>
-	<MudItem class="grid-header-like" xs="8" sm="4">
-		<MudText >Task description</MudText>
-	</MudItem>
-	<MudItem Class="grid-header-like"  xs="4" sm="2">
-		<MudText Align="Align.Right" >Elapsed</MudText>
-	</MudItem>
-	<MudItem class="grid-header-like" xs="4" sm="2">
-		<MudText >Actions</MudText>
-	</MudItem>
-	@code{
-		int counter = 0;
-	}
-	@foreach (var task in CurrentTaskItems)
-		{
-			counter++;					
-			
-			<TaskItemView Class="@(((CurrentTaskItems.IndexOf(task)+1) % 2 == 0) ? "even" : "odd")" CurrentProject="@CurrentProject" CurrentTask="@task" OnDeleted="HandleChildDeleted" ></TaskItemView>
-			
-		}
-</MudGrid>
 
+@if (CurrentTaskItems != null && CurrentTaskItems.Count > 0)
+{
+<MudDataGrid EditMode="DataGridEditMode.Cell" Striped="true" Items="@CurrentTaskItems" T="TaskItem" CommittedItemChanges="@(async (c) => await CommittedItemChanges(c))" Filterable="true" SortMode="@SortMode.None" Groupable="true">
+	<Columns>
+		<PropertyColumn Property="x => x.Id" Title="Id" />
+		<PropertyColumn Property="x => x.ExternalId" Title="External Id" />
+		<PropertyColumn Property="x => x.Title" Title="Title" Editable="true" />
+		<PropertyColumn Property="x => x.ElapsedTime" Title="Elapsed" />
+		<TemplateColumn Title="Timer">		
+			<CellTemplate>
+				<MudStack Row>
+					<TaskMyTime.Controls.StartStopTimerControl CurrentTask="context.Item" />
+				</MudStack>
+			</CellTemplate>
+		</TemplateColumn>
+		<TemplateColumn CellClass="d-flex justify-end" Title="Actions">
+			<CellTemplate>
+				<MudStack Row>
+					<MudButton Size="Size.Large" Color="Color.Secondary" OnClick="@(() => modifyTask(context.Item))">
+					<MudIcon Icon="@Icons.Material.Filled.Task" />
+						<MudText>&nbsp;</MudText>
+					</MudButton>
+					<MudButton Size="Size.Large" Color="Color.Error" OnClick="@(() => deleteTask(context.Item))">
+						<MudIcon Icon="@Icons.Material.Filled.Delete" />
+						<MudText>&nbsp;</MudText>
+					</MudButton>
+				</MudStack>
+			</CellTemplate>
+		</TemplateColumn>
+	</Columns>
+</MudDataGrid>
+}
 @code {
 
+	[Inject]
+	private ITaskService _taskService { get; set; }
+	[Inject]
+	IDialogService DialogService {get;set;}
 
 	[Required]
 	[Parameter]
-	public List<TaskItem> CurrentTaskItems {get;set;}
+	public List<TaskItem> CurrentTaskItems { get; set; }
 	[Required]
 	[Parameter]
 	public Project CurrentProject { get; set; }
 
 	protected override async Task OnInitializedAsync()
 	{
-		
+
 		await base.OnInitializedAsync();
 
 	}
 
 	private void HandleChildDeleted()
-    {
+	{
 		StateHasChanged();
-        // Puoi anche rimuoverlo da una lista, aggiornare la UI, ecc.
-    }
+		// Puoi anche rimuoverlo da una lista, aggiornare la UI, ecc.
+	}
 	~TaskManager()
 	{
 
 	}
+
+	private async Task deleteTask(TaskItem task)
+	{
+
+		var parameters = new DialogParameters<DeleteDialog>
+		{
+			{ x => x.ContentText, "Do you really want to delete these records? This process cannot be undone." },
+			{ x => x.ButtonText, "Delete" },
+			{ x => x.Color, Color.Error }
+		};
+
+		var options = new DialogOptions() { CloseButton = true, MaxWidth = MaxWidth.ExtraSmall };
+
+		var dialog = await DialogService.ShowAsync<DeleteDialog>("Delete", parameters, options);
+
+
+		var result = await dialog.Result;
+		if (!result.Canceled)
+		{
+			await _taskService.RemoveTask(CurrentProject, task);
+			
+		}
+
+	}
+
+	async Task CommittedItemChanges(TaskItem item)
+    {
+        await _taskService.SaveTaskAsync(item);
+    }
+private async Task modifyTask(TaskItem task)
+	{
+	DialogParameters<TaskItem>? parameters = new DialogParameters<TaskItem>();
+	DialogOptions _maxWidth = new() { MaxWidth = MaxWidth.Medium, FullWidth = true };
+		parameters.Add("CurrentTask", task);			
+		var dialog = await DialogService.ShowAsync<TaskDialog>("Modify Task", parameters,_maxWidth);
+		var result = await dialog.Result;
+}
+
 }

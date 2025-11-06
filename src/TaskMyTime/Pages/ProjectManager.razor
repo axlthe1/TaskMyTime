@@ -7,19 +7,21 @@
 	<MudToolBar >
 		<MudText>Progetti</MudText>
 		<MudSpacer></MudSpacer>
-		<MudButton Size="Size.Small" Variant="Variant.Filled" Color="Color.Secondary" OnClick="@AddProject"
-		           Class="mr-2">
+		<MudButton Size="Size.Small"  Variant="Variant.Filled" Color="Color.Secondary" OnClick="@AddProject"
+		           >
 			<MudIcon Icon="@Icons.Material.Rounded.Add"></MudIcon>
-			<MudText>
+			<MudSpacer></MudSpacer>
+			<MudText Typo="Typo.body1">
 				Aggiungi Progetto
 			</MudText>
 		</MudButton>
 		@if (CurrentUser.IsYouTrackEanbled)
 		{
-			<MudButton Size="Size.Small" Variant="Variant.Filled" Color="Color.Secondary" OnClick="@RefreshProject"
-			           Class="mr-2">
+			<span>&nbsp;</span>
+			<MudButton Size="Size.Small"  Variant="Variant.Filled" Color="Color.Tertiary" OnClick="@RefreshProject">
 				<MudIcon Icon="@Icons.Material.Rounded.Refresh"></MudIcon>
-				<MudText>
+				<MudSpacer></MudSpacer>
+				<MudText Typo="Typo.body1">
 					Get From Youtrack
 				</MudText>
 			</MudButton>

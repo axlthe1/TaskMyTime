@@ -1,26 +1,39 @@
 @using MudBlazor
+@using System.Threading.Tasks
 @using TaskMyTime.Interfaces
 @using TaskMyTime.Models
 
 
 <MudExpansionPanel @ref="currentPanel" Dense Gutters="true" Disabled="true" HideIcon="true">
 	<TitleContent>
-		<MudGrid Class="d-flex justify-center align-center" Spacing="1" Justify="Justify.SpaceAround" >
+		<MudGrid  Class="d-flex justify-center align-center" Spacing="1" Justify="Justify.SpaceAround" >
 			<MudItem xs="1">
 				<MudText Typo="Typo.body1">@project.Id</MudText>
 			</MudItem>
-			<MudItem xs="7">				
+			<MudItem xs="5">				
 					<MudTextField Variant="Variant.Outlined" @onclick:stopPropagation @bind-Value="@project.Name" 
 						OnBlur="(() => SaveProject(project))" />				
 			</MudItem>
-			<MudItem xs="3" Class="d-flex justify-center align-center" >
-				<MudButton  Size="Size.Small" Variant="Variant.Filled" Disabled="false" Color="Color.Tertiary"
+			<MudItem xs="5" Class="d-flex justify-center align-center" >
+				<MudButton  Size="Size.Small" Variant="Variant.Filled" Disabled="false" Color="Color.Primary"
 					 OnClick="() => { AddTask(project); }">
 
 					<MudIcon Icon="@Icons.Material.Rounded.Add"></MudIcon>
 					<MudText Typo="Typo.body1">Aggiungi Task</MudText>
 				</MudButton>
+                	@if (CurrentUser.IsYouTrackEanbled)
+		{
+			<span>&nbsp;</span>
+			<MudButton Size="Size.Small"  Variant="Variant.Filled" Color="Color.Tertiary" OnClick="RefreshTaskList">
+				<MudIcon Icon="@Icons.Material.Rounded.Refresh"></MudIcon>
+				<MudSpacer></MudSpacer>
+				<MudText Typo="Typo.body1">
+					Get From Youtrack
+				</MudText>
+			</MudButton>
+		}
 			</MudItem>
+		
 			<MudItem xs="1">
 				<MudIconButton @ref="iconButton" Icon="@Icon" OnClick="Open"></MudIconButton>
 			</MudItem>
@@ -35,70 +48,94 @@
 
 @code {
 
-	static MudExpansionPanel precedentExpansionPanel;
 
-	MudIconButton iconButton { get; set; }
-	MudExpansionPanel currentPanel { get; set; }
-	[Parameter]
-	public Project project { get; set; }
+    public User CurrentUser { get; set; }
+    static MudExpansionPanel precedentExpansionPanel;
 
-	[Inject]
-	private IProjectService _projectService { get; set; }
+    MudIconButton iconButton { get; set; }
+    MudExpansionPanel currentPanel { get; set; }
+    [Parameter]
+    public Project project { get; set; }
+    [Inject]
+    private IExternalService _externalService { get; set; }
+    [Inject]
+    private IProjectService _projectService { get; set; }
 
-	[Inject]
-	private ITaskService _taskService { get; set; }
-	private TaskManager curentTaskManager;
-	private bool isExpandend;
-	private Dictionary<int, TaskManager> TaskSections
-	{
-		get;
-		set;
-	} = new Dictionary<int, TaskManager>();
+    [Inject]
+    private ITaskService _taskService { get; set; }
+    private TaskManager curentTaskManager;
 
+    [Inject]
+    private IUserService _userService { get; set; }
+    private bool isExpandend;
+    private Dictionary<int, TaskManager> TaskSections
+    {
+        get;
+        set;
+    } = new Dictionary<int, TaskManager>();
 
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        CurrentUser = _userService.GetCurrentUser();
+    }
 
-	async Task AddTask(Project project)
-	{
+    async Task AddTask(Project project)
+    {
 
-		var t = new TaskItem
+        var t = new TaskItem
 		{
 			Title = "Nuovo Task",
 			Project = project
 		};
 
-		project.TaskItems.Add(t);
-		await _taskService.AddTask(t);
-		StateHasChanged();
+        project.TaskItems.Add(t);
+        await _taskService.AddTask(t);
+        StateHasChanged();
 
-	}
+    }
 
-	private async Task SaveProject(Project project)
-	{
-		await _projectService.SaveProject(project);
-		StateHasChanged();
-	}
-
-
-
-	private void Toggle()
-	{
-
-		isExpandend = !isExpandend;
-		StateHasChanged();
-
-	}
+    private async Task SaveProject(Project project)
+    {
+        await _projectService.SaveProject(project);
+        StateHasChanged();
+    }
 
 
 
-	private string Icon { get; set; } = Icons.Material.Filled.ExpandMore;
-	private void Open(MouseEventArgs args)
-	{
+    private void Toggle()
+    {
+
+        isExpandend = !isExpandend;
+        StateHasChanged();
+
+    }
 
 
-		currentPanel.Expanded = !currentPanel.Expanded;
-		currentPanel.Disabled = !currentPanel.Disabled;
 
-		Icon = currentPanel.Expanded ? Icons.Material.Filled.ExpandLess : Icons.Material.Filled.ExpandMore;
+    private string Icon { get; set; } = Icons.Material.Filled.ExpandMore;
+    private void Open(MouseEventArgs args)
+    {
 
-	}
+
+        currentPanel.Expanded = !currentPanel.Expanded;
+        currentPanel.Disabled = !currentPanel.Disabled;
+
+        Icon = currentPanel.Expanded ? Icons.Material.Filled.ExpandLess : Icons.Material.Filled.ExpandMore;
+
+    }
+    private async Task RefreshTaskList(MouseEventArgs args)
+    {
+        var tasks =await _externalService.GetTaskItems(project.ProjectExternalCode);
+        foreach(var task in tasks)
+        {
+            if( !project.TaskItems.Any(t=> t.TaskExternalCode == task.TaskExternalCode))
+            {
+                    project.TaskItems.Add(task);
+                    task.Project = project;
+                    await _taskService.AddTask(task);
+                    StateHasChanged();
+            }
+        }
+    }
 }

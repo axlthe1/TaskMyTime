@@ -36,4 +36,33 @@ public class YouTrackService : IExternalService
         
         return projects;
     }
+
+    public async Task<List<TaskItem>> GetTaskItems(string project)
+    {
+         var user = _userService.GetCurrentUser();
+        List<TaskItem> tasks = new();
+        if (user.IsYouTrackEanbled)
+        {
+            using (var client = new YouTrackClient(user.YoutrackLink, user.YoutrackKey))
+            {
+                var tasksAssigned = await client.GetAssignedTasksAsync();
+                foreach (var task in tasksAssigned)
+                {
+                    if (task.project.id == project)
+                    {
+                        tasks.Add(new()
+                        {
+                            Description = task.description,
+                            ExternalId = task.idReadable,
+                            TaskExternalCode = task.idReadable,
+                            Title = task.summary,
+                            Resolved = task.Resolved != null
+                        });
+                    }
+                }
+            }
+        }
+        
+        return tasks;
+    }
 }

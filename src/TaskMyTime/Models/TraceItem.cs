@@ -8,4 +8,6 @@ public class TraceItem
     public required TimeSpan ElapsedTime { get; set; }
     public required DateTime InsertDate { get; set; }
 
+    public bool Managed { get; set; }
+
 }

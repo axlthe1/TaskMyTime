@@ -1,0 +1,42 @@
+@using TaskMyTime.Controls
+@using TaskMyTime.Models
+
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">
+            <MudIcon Icon="@Icons.Material.Filled.Task" Class="mr-3 mb-n1" />
+                Edit task
+        </MudText>             
+    </TitleContent>
+    <DialogContent>
+        <MudInputLabel>
+            <MudTextField @bind-Value="@CurrentTask.Id" Label="Id" Variant="Variant.Outlined" ReadOnly="false" />
+        </MudInputLabel>
+        <MudInputLabel>
+            <MudTextField @bind-Value="@CurrentTask.ExternalId" Label="External Id" Variant="Variant.Outlined"/>
+        </MudInputLabel>
+        <MudInputLabel>
+            <MudTextField @bind-Value="@CurrentTask.Title" Label="Title" Variant="Variant.Outlined"/>
+        </MudInputLabel>
+        <MudInputLabel>
+            <MudMarkdownEditor  @bind-Value="CurrentTask.Description" />
+        </MudInputLabel>
+    </DialogContent>
+    <DialogActions>
+        <MudButton Color="Color.Error" OnClick="Cancel">Cancel</MudButton>
+        <MudButton Color="Color.Success" >Save Properties</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code{
+    [Inject]
+	IDialogService DialogService { get; set; }
+    [Parameter]
+    public TaskItem CurrentTask {get;set;}
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; }
+
+
+    private void Cancel() => MudDialog.Cancel();
+
+}

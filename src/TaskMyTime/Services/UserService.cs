@@ -36,4 +36,9 @@ public class UserService : IUserService
         return true;
     }
 
+    public async Task ClearMyData()
+    {
+        await _dbcontext.DeleteMyDataAsync();
+    }
+
 }

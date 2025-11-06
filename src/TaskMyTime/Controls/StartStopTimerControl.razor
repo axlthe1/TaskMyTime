@@ -1,0 +1,47 @@
+@using TaskMyTime.Interfaces
+@using TaskMyTime.Models
+<MudButton Color="Color.Success" hidden="@CurrentTask.IsTimerRunning" OnClick="@(() => StartTimer())">
+    <MudIcon Icon="@Icons.Material.Filled.Timer" />
+    <MudText>&nbsp;START</MudText>
+</MudButton>
+<MudButton Color="Color.Error" hidden="@(!CurrentTask.IsTimerRunning)" OnClick="@(() => StopTimer())">
+    <TimerClock @ref="clock" Value="@TimerElapsedTime" ShowLabel="false" Size="18"></TimerClock>
+    <MudText>&nbsp;STOP </MudText>
+</MudButton>
+
+@code {
+
+    TimerClock clock { get; set; }
+    [Parameter]
+    public TaskItem CurrentTask { get; set; }
+    [Inject]
+    private ITaskService _taskService { get; set; }
+    private Timer timer;
+
+    public TimeSpan TimerElapsedTime { get; set; }
+
+    protected override void OnParametersSet()
+    {
+        TimerElapsedTime = CurrentTask.ElapsedTime;
+    }
+
+    void StartTimer()
+    {
+        _taskService.StartTimer(CurrentTask, TimerElapsedTime, async (TimeSpan span) =>
+        {
+            await InvokeAsync(() =>
+            {
+                TimerElapsedTime = span;
+                StateHasChanged();
+            });
+        });
+
+
+    }
+
+    void StopTimer()
+    {
+        _taskService.StopTimer(CurrentTask, TimerElapsedTime);
+        StateHasChanged();
+    }
+}

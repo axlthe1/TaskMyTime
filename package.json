@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "@wysimark/standalone": "^3.0.20"
+  }
+}

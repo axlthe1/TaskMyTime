@@ -9,9 +9,27 @@
     <link href="css/app.css" rel="stylesheet" />
     <link href="PhotinoBlazor.Template.styles.css" rel="stylesheet" />
     <link rel="stylesheet" href="css/easymde.min.css">
-    <script src="js/easymde.min.js"></script>
+    <script src="js/easymde.min.js"></script>   
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.4.0/styles/base16/materia.min.css" integrity="sha512-OekoFypwczt07fw6kJhvvRo4rbmyK/o6fh4NTw7tKeSPO9SXRZH+2sln1h51KPj0zSBA6/WUiW/eJog2YVn9lA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.4.0/highlight.min.js" integrity="sha512-IaaKO80nPNs5j+VLxd42eK/7sYuXQmr+fyywCNA0e+C6gtQnuCXNtORe9xR4LqGPz5U9VpH+ff41wKs/ZmC3iA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.4.0/languages/markdown.min.js" integrity="sha512-8YFObAd0dPoua15RGQBCDtnXMA4zJnAxaL4QSjgLLEKmJ1A2Aar7M1gamz2512/mKzx1ut96KNV7ggEV8WvRxg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
     <script src="js/mudMarkdown.js"></script>
     <script src="js/taskMyTime.js"></script>
+
+    <script type="module">
+        import * as wysimark from '/lib/wysimark/wysimark.standalone.js';
+        window.Wysimark = wysimark; // esporta globalmente per l’interop
+    </script>
+    <link rel="stylesheet" href="lib/wysimark/wysimark.standalone.css" />
+
+<script>
+  // se il bundle UMD espone createWysimark su window
+  window.__createWysimark = window.createWysimark || window.wysimark?.createWysimark;
+</script>
+    <!-- Script custom per interop -->
+    <script src="js/wysimarkInterop.js"></script>
 </head>
 <body>
     <app>Loading...</app>

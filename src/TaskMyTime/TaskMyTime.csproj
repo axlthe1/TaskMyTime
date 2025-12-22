@@ -36,5 +36,11 @@
 	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
 	  </None>
 	</ItemGroup>
+	<ItemGroup>
+  <Content Update="wwwroot\**\*.js">
+    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    <MimeType>application/javascript</MimeType>
+  </Content>
+</ItemGroup>
 
 </Project>

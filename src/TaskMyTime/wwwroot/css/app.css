@@ -1,1 +1,22 @@
-﻿
+﻿.markdown-body {
+    color: var(--mud-palette-text-primary);
+    background-color: var(--mud-palette-surface);
+    font-family: var(--mud-typography-body1-font-family);
+}
+
+.markdown-body code {
+    background-color: rgba(0,0,0,0.1);
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+.wysimark-editor {
+    background-color: var(--mud-palette-surface);
+    color: var(--mud-palette-text-primary);
+    border-radius: var(--mud-shape-defaultradius);
+    font-family: var(--mud-typography-body1-font-family);
+}
+
+.wysimark-editor a {
+    color: var(--mud-palette-primary);
+}

@@ -19,7 +19,7 @@
             <MudTextField @bind-Value="@CurrentTask.Title" Label="Title" Variant="Variant.Outlined"/>
         </MudInputLabel>
         <MudInputLabel>
-            <MudMarkdownEditor  @bind-Value="CurrentTask.Description" />
+            <WysimarkEditor  @bind-Value="CurrentTask.Description" />
         </MudInputLabel>
     </DialogContent>
     <DialogActions>

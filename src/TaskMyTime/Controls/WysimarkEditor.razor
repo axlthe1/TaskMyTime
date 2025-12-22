@@ -1,0 +1,33 @@
+@inject IJSRuntime JS
+
+<div id="@EditorId" class="border rounded p-2" style="min-height:300px;"></div>
+
+@code {
+    [Parameter] public string Value { get; set; } = "";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+
+    private string EditorId = "wysimark-" + Guid.NewGuid().ToString("N");
+    private DotNetObjectReference<WysimarkEditor>? _objRef;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _objRef = DotNetObjectReference.Create(this);
+            await JS.InvokeVoidAsync("wysimarkInterop.init", EditorId, Value, _objRef);
+        }
+    }
+
+    [JSInvokable]
+    public async Task OnWysimarkChanged(string newValue)
+    {
+        Value = newValue;
+        await ValueChanged.InvokeAsync(Value);
+    }
+
+    public async ValueTask<string> GetMarkdownAsync()
+        => await JS.InvokeAsync<string>("wysimarkInterop.getValue", EditorId);
+
+    public async ValueTask SetMarkdownAsync(string text)
+        => await JS.InvokeVoidAsync("wysimarkInterop.setValue", EditorId, text);
+}
